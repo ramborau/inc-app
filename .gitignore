@@ -1,0 +1,58 @@
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+
+# build outputs
+.next
+out
+dist
+build
+
+# vercel
+.vercel
+
+# env / secrets
+.env
+.env.*
+.env.local
+.wa-auth
+*.pem
+*.key
+
+# local runtime data (SQLite — Turso is the source of truth in prod)
+src/data/_store
+
+# logs
+*.log
+dev.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+
+# tooling state
+.claude
+.agents
+
+# build artifacts too large or unrelated for GitHub
+*.apk
+*.aab
+*.zip
+inc-app.zip
+
+# capacitor native build outputs (keep config, drop generated)
+android/.gradle
+android/.idea
+android/app/build
+android/build
+android/local.properties
+android/capacitor.settings.gradle
+android/app/src/main/assets/public
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

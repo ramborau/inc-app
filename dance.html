@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Rahul Mane · BNI Dance Card · BotPe</title>
+        <meta name="description"
+            content="BNI Dance Card for Rahul Mane, Founder & CEO of BotPe — end-to-end Communication Automation across WhatsApp, Instagram, RCS, Email, Voice Agents and custom AI apps.">
+        <link rel="icon" type="image/png" sizes="192x192" href="https://inc-app-nine.vercel.app/icon-192.png">
+        <link rel="apple-touch-icon" href="https://inc-app-nine.vercel.app/apple-touch-icon.png">
+        <link rel="shortcut icon" href="https://inc-app-nine.vercel.app/favicon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet">
+        <style>
+            /* ============ RESET & BASE ============ */
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            :root {
+                --green: #00c307;
+                --green-deep: #00a306;
+                --dark: #075e54;
+                --teal: #128c7e;
+                --light-green: #dcf8c6;
+                --light-gray: #ece5dd;
+                --ink: #0b1f1d;
+                --ink-soft: #2d4541;
+                --paper: #faf8f3;
+                --paper-warm: #f3efe6;
+                --line: rgba(7, 94, 84, 0.12);
+                --shadow-sm: 0 1px 2px rgba(11, 31, 29, 0.04), 0 1px 3px rgba(11, 31, 29, 0.06);
+                --shadow-md: 0 4px 6px -1px rgba(11, 31, 29, 0.06), 0 10px 25px -5px rgba(11, 31, 29, 0.08);
+                --shadow-lg: 0 20px 40px -12px rgba(11, 31, 29, 0.18);
+                --shadow-glow: 0 8px 32px rgba(0, 195, 7, 0.18);
+                --font-display: 'Inter Tight', system-ui, sans-serif;
+                --font-body: 'Inter', system-ui, sans-serif;
+                --font-mono: 'JetBrains Mono', monospace;
+            }
+
+            body {
+                font-family: var(--font-body);
+                background: var(--paper);
+                color: var(--ink);
+                line-height: 1.55;
+                overflow-x: hidden;
+                position: relative;
+            }
+
+            /* Subtle paper texture overlay */
+            body::before {
+                content: '';
+                position: fixed;
+                inset: 0;
+                background-image:
+                    radial-gradient(circle at 25% 30%, rgba(0, 195, 7, 0.025) 0%, transparent 50%),
+                    radial-gradient(circle at 75% 70%, rgba(7, 94, 84, 0.03) 0%, transparent 50%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            /* ============ ANIMATED BG BLOBS (DESKTOP + MOBILE) ============ */
+            .bg-blobs {
+                position: fixed;
+                inset: 0;
+                z-index: 0;
+                pointer-events: none;
+                overflow: hidden;
+            }
+
+            .bg-blobs span {
+                position: absolute;
+                border-radius: 50%;
+                filter: blur(80px);
+                opacity: 0.55;
+                will-change: transform;
+            }
+
+            .bg-blobs span:nth-child(1) {
+                width: 520px; height: 520px;
+                background: radial-gradient(circle, rgba(0, 195, 7, 0.35), rgba(0, 195, 7, 0) 70%);
+                top: -120px; left: -120px;
+                animation: blobFloatA 22s ease-in-out infinite;
+            }
+            .bg-blobs span:nth-child(2) {
+                width: 480px; height: 480px;
+                background: radial-gradient(circle, rgba(18, 140, 126, 0.32), rgba(18, 140, 126, 0) 70%);
+                top: 30%; right: -160px;
+                animation: blobFloatB 26s ease-in-out infinite;
+            }
+            .bg-blobs span:nth-child(3) {
+                width: 600px; height: 600px;
+                background: radial-gradient(circle, rgba(7, 94, 84, 0.25), rgba(7, 94, 84, 0) 70%);
+                bottom: -180px; left: 30%;
+                animation: blobFloatC 30s ease-in-out infinite;
+            }
+            .bg-blobs span:nth-child(4) {
+                width: 360px; height: 360px;
+                background: radial-gradient(circle, rgba(0, 195, 7, 0.22), rgba(0, 195, 7, 0) 70%);
+                top: 60%; left: 10%;
+                animation: blobFloatD 18s ease-in-out infinite;
+            }
+
+            @keyframes blobFloatA {
+                0%, 100% { transform: translate(0, 0) scale(1); }
+                33%      { transform: translate(140px, 80px) scale(1.12); }
+                66%      { transform: translate(60px, 180px) scale(0.92); }
+            }
+            @keyframes blobFloatB {
+                0%, 100% { transform: translate(0, 0) scale(1); }
+                50%      { transform: translate(-140px, 100px) scale(1.18); }
+            }
+            @keyframes blobFloatC {
+                0%, 100% { transform: translate(0, 0) scale(1); }
+                33%      { transform: translate(-100px, -120px) scale(0.95); }
+                66%      { transform: translate(160px, -60px) scale(1.1); }
+            }
+            @keyframes blobFloatD {
+                0%, 100% { transform: translate(0, 0) scale(1); }
+                50%      { transform: translate(80px, -100px) scale(1.2); }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .bg-blobs span { animation: none !important; }
+            }
+
+            img {
+                max-width: 100%;
+                display: block;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5 {
+                font-family: var(--font-display);
+                line-height: 1.05;
+                letter-spacing: -0.02em;
+                font-weight: 800;
+            }
+
+            .container {
+                max-width: 1240px;
+                margin: 0 auto;
+                padding: 0 32px;
+                position: relative;
+                z-index: 1;
+            }
+
+            /* ============ TOP RIBBON ============ */
+            .ribbon {
+                background: var(--dark);
+                color: #d9f5e8;
+                padding: 10px 0;
+                font-size: 13px;
+                font-family: var(--font-mono);
+                letter-spacing: 0.04em;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .ribbon-inner {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .ribbon-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .ribbon-tag .dot {
+                width: 7px;
+                height: 7px;
+                background: var(--green);
+                border-radius: 50%;
+                box-shadow: 0 0 10px var(--green);
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+
+                0%,
+                100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.4;
+                }
+            }
+
+            /* ============ NAV ============ */
+            .nav {
+                position: sticky;
+                top: 0;
+                background: rgba(250, 248, 243, 0.78);
+                backdrop-filter: saturate(160%) blur(18px);
+                -webkit-backdrop-filter: saturate(160%) blur(18px);
+                border-bottom: 1px solid var(--line);
+                z-index: 100;
+                padding: 14px 0;
+                padding-top: calc(14px + env(safe-area-inset-top));
+                box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 6px 20px -10px rgba(11,31,29,0.08);
+            }
+
+            .nav-inner {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-family: var(--font-display);
+                font-weight: 800;
+                font-size: 20px;
+            }
+
+            .brand-logo {
+                height: 36px;
+                width: auto;
+                display: block;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 32px;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            .nav-links a {
+                color: var(--ink-soft);
+                transition: color 0.2s;
+                position: relative;
+            }
+
+            .nav-links a::after {
+                content: '';
+                position: absolute;
+                bottom: -4px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: var(--green);
+                transition: width 0.3s;
+            }
+
+            .nav-links a:hover {
+                color: var(--ink);
+            }
+
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            .nav-cta {
+                background: var(--ink);
+                color: white;
+                padding: 10px 20px;
+                border-radius: 100px;
+                font-size: 13px;
+                font-weight: 600;
+                transition: all 0.3s;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .nav-cta:hover {
+                background: var(--green);
+                transform: translateY(-1px);
+            }
+
+            @media (max-width: 840px) {
+                .nav-links {
+                    display: none;
+                }
+                .nav-cta span.cta-text { display: none; }
+                .nav-cta { padding: 9px 14px; }
+            }
+
+            /* ============ MOBILE PWA BOTTOM TAB BAR ============ */
+            .tabbar { display: none; }
+
+            @media (max-width: 840px) {
+                /* leaves room for the floating dock + iOS home indicator */
+                body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+                .tabbar {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr 86px 1fr 1fr;
+                    align-items: end;
+                    column-gap: 4px;
+                    position: fixed;
+                    left: 12px;
+                    right: 12px;
+                    bottom: calc(12px + env(safe-area-inset-bottom));
+                    height: 64px;
+                    padding: 6px;
+                    border-radius: 24px;
+                    z-index: 200;
+                    background: rgba(255, 255, 255, 0.72);
+                    backdrop-filter: saturate(180%) blur(22px);
+                    -webkit-backdrop-filter: saturate(180%) blur(22px);
+                    border: 1px solid rgba(255, 255, 255, 0.55);
+                    box-shadow:
+                        0 20px 50px -16px rgba(11, 31, 29, 0.30),
+                        0 8px 22px -10px rgba(11, 31, 29, 0.18),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+                    overflow: visible;
+                }
+
+                .tabbar::before {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    border-radius: inherit;
+                    pointer-events: none;
+                    background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%);
+                    z-index: 0;
+                }
+
+                .tabbar a {
+                    position: relative;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 2px;
+                    height: 52px;
+                    padding: 6px 4px 5px;
+                    border-radius: 16px;
+                    font-size: 10.5px;
+                    line-height: 1;
+                    font-weight: 600;
+                    letter-spacing: 0.01em;
+                    color: var(--ink-soft);
+                    background: transparent;
+                    transition:
+                        color .25s ease,
+                        background-color .25s ease,
+                        transform .15s ease;
+                    z-index: 1;
+                }
+                .tabbar a svg {
+                    width: 22px;
+                    height: 22px;
+                    stroke-width: 2;
+                    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+                }
+                .tabbar a span {
+                    opacity: 0.78;
+                    transition: opacity .25s ease, transform .25s ease;
+                }
+
+                .tabbar a:active { transform: scale(0.94); }
+
+                /* active pill */
+                .tabbar a.is-active {
+                    color: var(--dark);
+                    background: rgba(0, 195, 7, 0.14);
+                }
+                .tabbar a.is-active svg { transform: translateY(-1px) scale(1.05); }
+                .tabbar a.is-active span { opacity: 1; transform: translateY(0); }
+
+                /* tiny active dot under labels */
+                .tabbar a:not(.tab-cta).is-active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -2px;
+                    left: 50%;
+                    width: 4px;
+                    height: 4px;
+                    border-radius: 50%;
+                    background: var(--green);
+                    transform: translateX(-50%);
+                    box-shadow: 0 0 0 3px rgba(0, 195, 7, 0.18);
+                }
+
+                /* center elevated FAB */
+                .tabbar a.tab-cta {
+                    align-self: start;
+                    margin-top: -22px;
+                    height: 66px;
+                    width: 66px;
+                    justify-self: center;
+                    border-radius: 50%;
+                    color: #fff;
+                    background:
+                        radial-gradient(circle at 30% 28%, rgba(255,255,255,0.35), rgba(255,255,255,0) 40%),
+                        linear-gradient(135deg, var(--green), var(--green-deep));
+                    box-shadow:
+                        0 10px 22px -4px rgba(0, 195, 7, 0.55),
+                        0 4px 10px -2px rgba(0, 163, 6, 0.45),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+                    gap: 1px;
+                    padding: 0;
+                    border: 2px solid rgba(255, 255, 255, 0.85);
+                }
+                .tabbar a.tab-cta svg {
+                    width: 24px;
+                    height: 24px;
+                    stroke-width: 2.2;
+                    color: #fff;
+                    margin-top: 4px;
+                }
+                .tabbar a.tab-cta span {
+                    font-size: 9px;
+                    font-weight: 700;
+                    letter-spacing: 0.06em;
+                    text-transform: uppercase;
+                    color: rgba(255, 255, 255, 0.95);
+                    opacity: 1;
+                    margin-top: 1px;
+                }
+                .tabbar a.tab-cta:active { transform: scale(0.92); }
+                .tabbar a.tab-cta.is-active { background:
+                        radial-gradient(circle at 30% 28%, rgba(255,255,255,0.4), rgba(255,255,255,0) 45%),
+                        linear-gradient(135deg, #11d10d, var(--green-deep)); }
+            }
+
+            @media (prefers-color-scheme: dark) {
+                @media (max-width: 840px) {
+                    .tabbar {
+                        background: rgba(20, 28, 26, 0.72);
+                        border-color: rgba(255, 255, 255, 0.06);
+                        box-shadow:
+                            0 20px 50px -16px rgba(0, 0, 0, 0.55),
+                            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+                    }
+                    .tabbar a { color: rgba(255, 255, 255, 0.65); }
+                    .tabbar a.is-active { color: #fff; background: rgba(0, 195, 7, 0.18); }
+                }
+            }
+
+            /* ============ HERO ============ */
+            .hero {
+                padding: 80px 0 32px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                top: -200px;
+                right: -200px;
+                width: 600px;
+                height: 600px;
+                background: radial-gradient(circle, rgba(0, 195, 7, 0.08) 0%, transparent 70%);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            .hero-inner {
+                display: grid;
+                grid-template-columns: 1.3fr 1fr;
+                gap: 80px;
+                align-items: center;
+            }
+
+            .hero-eyebrow {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                background: var(--light-green);
+                color: var(--dark);
+                padding: 8px 16px;
+                border-radius: 100px;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                font-family: var(--font-mono);
+                margin-bottom: 24px;
+                border: 1px solid rgba(7, 94, 84, 0.15);
+            }
+
+            .hero h1 {
+                font-size: clamp(48px, 7vw, 92px);
+                font-weight: 900;
+                letter-spacing: -0.04em;
+                line-height: 0.95;
+                margin-bottom: 24px;
+            }
+
+            .hero h1 .accent {
+                color: var(--green);
+                font-style: italic;
+                font-weight: 800;
+            }
+
+            .hero h1 .deco {
+                display: inline-block;
+                position: relative;
+            }
+
+            .hero h1 .deco::after {
+                content: '';
+                position: absolute;
+                bottom: 8px;
+                left: -4px;
+                right: -4px;
+                height: 14px;
+                background: var(--light-green);
+                z-index: -1;
+                transform: skewX(-8deg);
+            }
+
+            .hero-title {
+                font-size: 20px;
+                color: var(--ink-soft);
+                margin-bottom: 12px;
+                font-weight: 500;
+            }
+
+            .hero-company {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: 18px;
+                color: var(--dark);
+            }
+
+            .hero-company .pipe {
+                width: 3px;
+                height: 18px;
+                background: var(--green);
+                border-radius: 2px;
+            }
+
+            .hero-bio {
+                margin: 32px 0;
+                font-size: 17px;
+                color: var(--ink-soft);
+                max-width: 580px;
+                line-height: 1.65;
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+                margin-bottom: 40px;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 16px 28px;
+                border-radius: 100px;
+                font-weight: 600;
+                font-size: 15px;
+                transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                border: 2px solid transparent;
+                cursor: pointer;
+                font-family: var(--font-body);
+            }
+
+            .btn-primary {
+                background: var(--green);
+                color: white;
+                box-shadow: var(--shadow-glow);
+            }
+
+            .btn-primary:hover {
+                background: var(--green-deep);
+                transform: translateY(-2px);
+                box-shadow: 0 12px 40px rgba(0, 195, 7, 0.32);
+            }
+
+            .btn-secondary {
+                background: transparent;
+                color: var(--ink);
+                border-color: var(--ink);
+            }
+
+            .btn-secondary:hover {
+                background: var(--ink);
+                color: white;
+                transform: translateY(-2px);
+            }
+
+            .btn svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .hero-contact {
+                display: flex;
+                gap: 24px;
+                flex-wrap: wrap;
+                padding-top: 28px;
+                border-top: 1px solid var(--line);
+            }
+
+            .hero-contact-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 14px;
+                color: var(--ink-soft);
+            }
+
+            .hero-contact-item strong {
+                font-family: var(--font-mono);
+                color: var(--ink);
+                font-weight: 600;
+            }
+
+            .hero-contact-item svg {
+                width: 16px;
+                height: 16px;
+                color: var(--teal);
+            }
+
+            /* HERO PHOTO */
+            .hero-photo-wrap {
+                position: relative;
+                aspect-ratio: 1;
+            }
+
+            .hero-photo {
+                width: 100%;
+                height: 100%;
+                border-radius: 28px;
+                background: var(--ink);
+                position: relative;
+                overflow: hidden;
+                box-shadow: var(--shadow-lg);
+                transform: rotate(-2deg);
+                transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+
+            .hero-photo:hover {
+                transform: rotate(0deg) scale(1.02);
+            }
+
+            .hero-photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: contrast(1.05) brightness(1.02);
+            }
+
+            .hero-photo-bg {
+                position: absolute;
+                inset: 16px -16px -16px 16px;
+                background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+                border-radius: 28px;
+                z-index: -1;
+                transform: rotate(3deg);
+            }
+
+            .hero-badge {
+                position: absolute;
+                background: white;
+                border-radius: 18px;
+                padding: 14px 18px;
+                box-shadow: var(--shadow-lg);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 13px;
+                font-weight: 600;
+                border: 1px solid var(--line);
+            }
+
+            .hero-badge .badge-icon {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+                display: grid;
+                place-items: center;
+                font-size: 18px;
+                flex-shrink: 0;
+            }
+            .hero-badge .badge-icon svg {
+                width: 20px;
+                height: 20px;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                fill: none;
+            }
+            .hero-badge .badge-icon svg.wa {
+                fill: currentColor;
+                stroke: none;
+            }
+            .hero-badge.b1 .badge-icon { color: var(--teal); }
+            .hero-badge.b2 .badge-icon { color: #8c6d00; }
+            .hero-badge.b3 .badge-icon { color: #b03050; }
+            .expertise-icon svg {
+                width: 22px;
+                height: 22px;
+                stroke: var(--green);
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                fill: none;
+            }
+            .expertise-icon svg.wa {
+                fill: var(--green);
+                stroke: none;
+            }
+
+            .hero-badge .badge-text {
+                line-height: 1.3;
+            }
+
+            .hero-badge .badge-text small {
+                display: block;
+                color: var(--ink-soft);
+                font-weight: 400;
+                font-size: 11px;
+                margin-top: 2px;
+            }
+
+            .hero-badge.b1 {
+                top: 20px;
+                left: -30px;
+                animation: float 6s ease-in-out infinite;
+            }
+
+            .hero-badge.b1 .badge-icon {
+                background: var(--light-green);
+            }
+
+            .hero-badge.b2 {
+                bottom: 40px;
+                right: -20px;
+                animation: float 6s ease-in-out infinite 2s;
+            }
+
+            .hero-badge.b2 .badge-icon {
+                background: #fff4d6;
+            }
+
+            .hero-badge.b3 {
+                bottom: -10px;
+                left: 20px;
+                animation: float 6s ease-in-out infinite 4s;
+            }
+
+            .hero-badge.b3 .badge-icon {
+                background: #ffe1e8;
+            }
+
+            @keyframes float {
+
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-8px);
+                }
+            }
+
+            @media (max-width: 940px) {
+                .hero-inner {
+                    grid-template-columns: 1fr;
+                    gap: 60px;
+                }
+
+                .hero-photo-wrap {
+                    max-width: 380px;
+                    margin: 0 auto;
+                }
+            }
+
+            /* ============ MARQUEE ============ */
+            .marquee {
+                background: var(--ink);
+                color: white;
+                padding: 22px 0;
+                overflow: hidden;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .marquee-track {
+                display: flex;
+                gap: 60px;
+                animation: scroll 38s linear infinite;
+                white-space: nowrap;
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: 22px;
+            }
+
+            .marquee-track span {
+                display: inline-flex;
+                align-items: center;
+                gap: 60px;
+            }
+
+            .marquee-track .dot-sep {
+                color: var(--green);
+            }
+
+            @keyframes scroll {
+                from {
+                    transform: translateX(0);
+                }
+
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+
+            /* ============ SECTION HEADERS ============ */
+            section {
+                padding: 100px 0;
+                position: relative;
+            }
+
+            .section-eyebrow {
+                display: inline-block;
+                font-family: var(--font-mono);
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--teal);
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                margin-bottom: 16px;
+                padding-left: 28px;
+                position: relative;
+            }
+
+            .section-eyebrow::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 50%;
+                width: 18px;
+                height: 2px;
+                background: var(--green);
+                transform: translateY(-50%);
+            }
+
+            .section-title {
+                font-size: clamp(36px, 5vw, 56px);
+                margin-bottom: 20px;
+                max-width: 800px;
+            }
+
+            .section-title em {
+                font-style: italic;
+                color: var(--green);
+                font-weight: 800;
+            }
+
+            .section-lead {
+                font-size: 18px;
+                color: var(--ink-soft);
+                max-width: 680px;
+                line-height: 1.6;
+            }
+
+            /* ============ STATS ============ */
+            .stats {
+                background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%);
+                padding: 36px 0 64px;
+            }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0;
+                border: 1px solid var(--line);
+                border-radius: 24px;
+                overflow: hidden;
+                background: white;
+                box-shadow: var(--shadow-md);
+            }
+
+            .stat {
+                padding: 40px 32px;
+                border-right: 1px solid var(--line);
+                position: relative;
+                transition: background 0.3s;
+            }
+
+            .stat:last-child {
+                border-right: none;
+            }
+
+            .stat:hover {
+                background: var(--light-green);
+            }
+
+            .stat-number {
+                font-family: var(--font-display);
+                font-size: clamp(40px, 5vw, 64px);
+                font-weight: 900;
+                letter-spacing: -0.04em;
+                color: var(--ink);
+                line-height: 1;
+                display: flex;
+                align-items: baseline;
+                gap: 4px;
+            }
+
+            .stat-number .suffix {
+                color: var(--green);
+                font-size: 0.6em;
+            }
+
+            .stat-label {
+                margin-top: 12px;
+                font-size: 13px;
+                color: var(--ink-soft);
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                font-family: var(--font-mono);
+            }
+
+            @media (max-width: 840px) {
+                .stats-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .stat:nth-child(1),
+                .stat:nth-child(2) {
+                    border-bottom: 1px solid var(--line);
+                }
+
+                .stat:nth-child(2),
+                .stat:nth-child(4) {
+                    border-right: none;
+                }
+            }
+
+            /* ============ ABOUT ============ */
+            .about-inner {
+                display: grid;
+                grid-template-columns: 1fr 1.3fr;
+                gap: 80px;
+                align-items: start;
+            }
+
+            .about-side {
+                position: sticky;
+                top: 120px;
+            }
+
+            .about-prose p {
+                font-size: 17px;
+                line-height: 1.75;
+                color: var(--ink-soft);
+                margin-bottom: 22px;
+            }
+
+            .about-prose p:first-of-type {
+                font-size: 22px;
+                line-height: 1.5;
+                color: var(--ink);
+                font-weight: 500;
+                font-family: var(--font-display);
+            }
+
+            .about-quote {
+                border-left: 3px solid var(--green);
+                padding: 20px 0 20px 28px;
+                margin-top: 32px;
+                font-family: var(--font-display);
+                font-size: 24px;
+                font-style: italic;
+                font-weight: 600;
+                color: var(--dark);
+                line-height: 1.35;
+            }
+
+            @media (max-width: 940px) {
+                .about-inner {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+
+                .about-side {
+                    position: static;
+                }
+            }
+
+            /* ============ EXPERTISE ============ */
+            .expertise {
+                background: var(--ink);
+                color: white;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .expertise::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--green), transparent);
+            }
+
+            .expertise .section-eyebrow {
+                color: var(--green);
+            }
+
+            .expertise .section-eyebrow::before {
+                background: var(--green);
+            }
+
+            .expertise .section-title {
+                color: white;
+            }
+
+            .expertise .section-title em {
+                color: var(--green);
+            }
+
+            .expertise .section-lead {
+                color: rgba(255, 255, 255, 0.65);
+            }
+
+            .expertise-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 16px;
+                margin-top: 56px;
+            }
+
+            .expertise-card {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 18px;
+                padding: 28px;
+                transition: all 0.3s;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .expertise-card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, rgba(0, 195, 7, 0.08), transparent);
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+
+            .expertise-card:hover {
+                border-color: var(--green);
+                transform: translateY(-4px);
+            }
+
+            .expertise-card:hover::before {
+                opacity: 1;
+            }
+
+            .expertise-icon {
+                width: 44px;
+                height: 44px;
+                background: rgba(0, 195, 7, 0.12);
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                margin-bottom: 18px;
+                font-size: 22px;
+                position: relative;
+            }
+
+            .expertise-card h3 {
+                font-size: 18px;
+                margin-bottom: 8px;
+                color: white;
+                font-weight: 700;
+                position: relative;
+            }
+
+            .expertise-card p {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.6);
+                line-height: 1.5;
+                position: relative;
+            }
+
+            /* ============ MISSION ============ */
+            .mission {
+                background: var(--light-green);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .mission::before,
+            .mission::after {
+                content: '';
+                position: absolute;
+                width: 400px;
+                height: 400px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(0, 195, 7, 0.15) 0%, transparent 70%);
+                pointer-events: none;
+            }
+
+            .mission::before {
+                top: -100px;
+                left: -100px;
+            }
+
+            .mission::after {
+                bottom: -100px;
+                right: -100px;
+            }
+
+            .mission-inner {
+                text-align: center;
+                max-width: 900px;
+                margin: 0 auto;
+                position: relative;
+            }
+
+            .mission-quote-mark {
+                font-family: var(--font-display);
+                font-size: 120px;
+                line-height: 0.6;
+                color: var(--green);
+                margin-bottom: -20px;
+                font-weight: 900;
+            }
+
+            .mission-text {
+                font-family: var(--font-display);
+                font-size: clamp(28px, 4vw, 44px);
+                font-weight: 700;
+                color: var(--dark);
+                line-height: 1.25;
+                letter-spacing: -0.02em;
+            }
+
+            .mission-sig {
+                margin-top: 32px;
+                font-family: var(--font-mono);
+                font-size: 14px;
+                color: var(--ink-soft);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+
+            /* ============ GAINS - WHATSAPP THREAD ============ */
+            .gains {
+                background: var(--light-gray);
+            }
+
+            .gains-chat {
+                max-width: 480px;
+                margin: 56px auto 0;
+                padding: 18px 14px 22px;
+                border-radius: 22px;
+                box-shadow: 0 30px 60px -20px rgba(11, 31, 29, 0.25), 0 12px 24px -10px rgba(11, 31, 29, 0.12);
+                background-color: #efeae2;
+                background-image:
+                    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='%23128c7e' fill-opacity='0.06'><circle cx='20' cy='20' r='1.2'/><circle cx='60' cy='40' r='1.2'/><circle cx='100' cy='20' r='1.2'/><circle cx='140' cy='40' r='1.2'/><circle cx='40' cy='80' r='1.2'/><circle cx='80' cy='100' r='1.2'/><circle cx='120' cy='80' r='1.2'/><circle cx='20' cy='120' r='1.2'/><circle cx='60' cy='140' r='1.2'/><circle cx='100' cy='120' r='1.2'/><circle cx='140' cy='140' r='1.2'/></g></svg>");
+                position: relative;
+                isolation: isolate;
+            }
+
+            .gains-chat::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border-radius: 22px;
+                background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 30%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .chat-bubble {
+                max-width: 86%;
+                padding: 10px 12px 8px;
+                border-radius: 8px;
+                margin-bottom: 10px;
+                position: relative;
+                box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+                font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                z-index: 1;
+            }
+
+            .chat-bubble.incoming {
+                background: #ffffff;
+                border-top-left-radius: 2px;
+                margin-right: auto;
+                margin-left: 8px;
+            }
+
+            .chat-bubble.outgoing {
+                background: #d9fdd3;
+                border-top-right-radius: 2px;
+                margin-left: auto;
+                margin-right: 8px;
+                text-align: left;
+            }
+
+            .chat-bubble.incoming::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -8px;
+                width: 8px;
+                height: 13px;
+                background: #ffffff;
+                clip-path: polygon(100% 0, 100% 100%, 0 0);
+            }
+
+            .chat-bubble.outgoing::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: -8px;
+                width: 8px;
+                height: 13px;
+                background: #d9fdd3;
+                clip-path: polygon(0 0, 0 100%, 100% 0);
+            }
+
+            .bubble-label {
+                font-size: 12.5px;
+                font-weight: 700;
+                color: #128c7e;
+                margin-bottom: 4px;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                letter-spacing: 0;
+                text-transform: none;
+                font-family: 'Segoe UI', system-ui, sans-serif;
+            }
+
+            .chat-bubble.outgoing .bubble-label {
+                color: #06846f;
+            }
+
+            .bubble-text {
+                font-size: 14.2px;
+                line-height: 1.42;
+                color: #111b21;
+                padding-right: 56px;
+            }
+
+            .bubble-text strong {
+                color: #111b21;
+                font-weight: 600;
+            }
+
+            .bubble-meta {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 3px;
+                font-size: 11px;
+                color: rgba(11, 20, 26, 0.45);
+                margin-top: 2px;
+                margin-right: -2px;
+                font-family: 'Segoe UI', system-ui, sans-serif;
+                line-height: 1;
+                height: 15px;
+            }
+
+            .bubble-meta svg {
+                width: 16px;
+                height: 11px;
+                color: #53bdeb;
+            }
+
+            .chip-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: 8px;
+                margin-bottom: 4px;
+            }
+
+            .chip {
+                background: rgba(0, 0, 0, 0.04);
+                border: 1px solid rgba(11, 20, 26, 0.08);
+                padding: 4px 11px;
+                border-radius: 100px;
+                font-size: 12.5px;
+                font-weight: 500;
+                color: #111b21;
+            }
+
+            .chat-bubble.outgoing .chip {
+                background: rgba(255, 255, 255, 0.6);
+                border-color: rgba(11, 20, 26, 0.06);
+            }
+
+            /* ============ TARGETS ============ */
+            .targets {
+                background: linear-gradient(135deg, var(--dark) 0%, var(--teal) 100%);
+                color: white;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .targets::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-image:
+                    repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255, 255, 255, 0.02) 35px, rgba(255, 255, 255, 0.02) 36px);
+                pointer-events: none;
+            }
+
+            .targets .section-eyebrow {
+                color: var(--green);
+            }
+
+            .targets .section-eyebrow::before {
+                background: var(--green);
+            }
+
+            .targets .section-title {
+                color: white;
+            }
+
+            .targets .section-title em {
+                color: var(--green);
+            }
+
+            .targets-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+                margin-top: 56px;
+            }
+
+            .target-card {
+                background: rgba(255, 255, 255, 0.06);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                padding: 36px;
+                border-radius: 20px;
+                position: relative;
+                transition: all 0.3s;
+            }
+
+            .target-card:hover {
+                background: rgba(255, 255, 255, 0.1);
+                transform: translateY(-4px);
+            }
+
+            .target-label {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.7);
+                margin-bottom: 16px;
+            }
+
+            .target-value {
+                font-family: var(--font-display);
+                font-size: clamp(36px, 4vw, 52px);
+                font-weight: 900;
+                letter-spacing: -0.03em;
+                line-height: 1;
+            }
+
+            .target-value .unit {
+                font-size: 0.5em;
+                color: var(--green);
+                font-weight: 700;
+                margin-left: 4px;
+            }
+
+            .target-sub {
+                margin-top: 16px;
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.65);
+                line-height: 1.5;
+            }
+
+            @media (max-width: 840px) {
+                .targets-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ============ CUSTOMERS ============ */
+            .customers-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 14px;
+                margin-top: 48px;
+            }
+
+            .customer-card {
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                padding: 24px;
+                transition: all 0.3s;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .customer-card:hover {
+                border-color: var(--green);
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-md);
+            }
+
+            .customer-num {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--teal);
+                font-weight: 600;
+            }
+
+            .customer-name {
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: 16px;
+                color: var(--ink);
+                line-height: 1.3;
+            }
+
+            .customer-tag {
+                margin-top: auto;
+                font-size: 11px;
+                color: var(--ink-soft);
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                font-family: var(--font-mono);
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            .customer-tag::before {
+                content: '●';
+                color: var(--green);
+            }
+
+            /* ============ INDUSTRIES ============ */
+            .industries {
+                background: var(--paper-warm);
+            }
+
+            .industries-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 12px;
+                margin-top: 48px;
+            }
+
+            .industry-pill {
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 14px;
+                padding: 20px 22px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                transition: all 0.3s;
+                cursor: default;
+            }
+
+            .industry-pill:hover {
+                background: var(--green);
+                border-color: var(--green);
+                color: white;
+                transform: translateX(4px);
+            }
+
+            .industry-pill:hover .ind-icon {
+                background: rgba(255, 255, 255, 0.2);
+            }
+
+            .industry-pill:hover .ind-sub {
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+            .ind-icon {
+                width: 38px;
+                height: 38px;
+                background: var(--light-green);
+                border-radius: 10px;
+                display: grid;
+                place-items: center;
+                font-size: 18px;
+                flex-shrink: 0;
+                transition: background 0.3s;
+                color: var(--teal);
+            }
+            .ind-icon svg,
+            .personal-icon svg,
+            .bubble-label svg,
+            .referral-tag svg {
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                fill: none;
+            }
+            .ind-icon svg { width: 20px; height: 20px; }
+            .personal-icon svg { width: 22px; height: 22px; }
+            .bubble-label svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+            .referral-tag svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+
+            .ind-text {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 0;
+            }
+
+            .ind-name {
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: 15px;
+            }
+
+            .ind-sub {
+                font-size: 11px;
+                color: var(--ink-soft);
+                font-family: var(--font-mono);
+            }
+
+            /* ============ REFERRAL ============ */
+            .referral-split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+                margin-top: 56px;
+            }
+
+            .referral-card {
+                border-radius: 24px;
+                padding: 40px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .referral-card.good {
+                background: linear-gradient(135deg, var(--light-green) 0%, white 100%);
+                border: 2px solid var(--green);
+            }
+
+            .referral-card.bad {
+                background: linear-gradient(135deg, #fff4f4 0%, white 100%);
+                border: 2px solid #ffd0d0;
+            }
+
+            .referral-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 14px;
+                border-radius: 100px;
+                font-size: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                font-family: var(--font-mono);
+                margin-bottom: 20px;
+            }
+
+            .referral-card.good .referral-tag {
+                background: var(--green);
+                color: white;
+            }
+
+            .referral-card.bad .referral-tag {
+                background: #d63838;
+                color: white;
+            }
+
+            .referral-card h3 {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .referral-card.bad h3 {
+                color: #8a2020;
+            }
+
+            .referral-card p {
+                color: var(--ink-soft);
+                line-height: 1.6;
+                font-size: 16px;
+            }
+
+            .referral-list {
+                margin-top: 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .referral-list li {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                font-size: 15px;
+                color: var(--ink);
+            }
+
+            .referral-list li::before {
+                content: '';
+                width: 18px;
+                height: 18px;
+                background: var(--green);
+                border-radius: 50%;
+                flex-shrink: 0;
+                margin-top: 2px;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='white'%3E%3Cpath d='M5 8L2.5 5.5l.7-.7L5 6.6 8.8 2.8l.7.7L5 8z'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: 14px;
+            }
+
+            @media (max-width: 840px) {
+                .referral-split {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ============ CONTACT SPHERE ============ */
+            .sphere {
+                background: var(--ink);
+                color: white;
+            }
+
+            .sphere .section-eyebrow {
+                color: var(--green);
+            }
+
+            .sphere .section-eyebrow::before {
+                background: var(--green);
+            }
+
+            .sphere .section-title {
+                color: white;
+            }
+
+            .sphere .section-title em {
+                color: var(--green);
+            }
+
+            .sphere .section-lead {
+                color: rgba(255, 255, 255, 0.65);
+            }
+
+            .sphere-layout {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr;
+                gap: 60px;
+                margin-top: 56px;
+                align-items: start;
+            }
+
+            .sphere-list {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .sphere-item {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                padding: 20px 24px;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 14px;
+                transition: all 0.3s;
+            }
+
+            .sphere-item:hover {
+                background: rgba(0, 195, 7, 0.08);
+                border-color: var(--green);
+                transform: translateX(6px);
+            }
+
+            .sphere-num {
+                font-family: var(--font-display);
+                font-size: 28px;
+                font-weight: 900;
+                color: var(--green);
+                min-width: 40px;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .sphere-name {
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: 17px;
+                flex: 1;
+            }
+
+            .sphere-top3 {
+                background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+                padding: 36px;
+                border-radius: 24px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .sphere-top3::before {
+                content: '★';
+                position: absolute;
+                top: -40px;
+                right: -20px;
+                font-size: 200px;
+                opacity: 0.1;
+                font-family: serif;
+            }
+
+            .sphere-top3 h3 {
+                font-size: 24px;
+                margin-bottom: 6px;
+                color: white;
+            }
+
+            .sphere-top3-sub {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.85);
+                margin-bottom: 24px;
+            }
+
+            .top3-list {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                position: relative;
+            }
+
+            .top3-item {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(10px);
+                padding: 16px 20px;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .top3-rank {
+                width: 32px;
+                height: 32px;
+                background: white;
+                color: var(--green);
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-family: var(--font-display);
+                font-weight: 900;
+                font-size: 16px;
+                flex-shrink: 0;
+            }
+
+            .top3-name {
+                font-family: var(--font-display);
+                font-weight: 700;
+                font-size: 16px;
+                color: white;
+            }
+
+            @media (max-width: 940px) {
+                .sphere-layout {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ============ PERSONAL ============ */
+            .personal {
+                background: var(--paper);
+            }
+
+            .personal-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+                margin-top: 56px;
+            }
+
+            .personal-card {
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: 32px;
+                transition: all 0.3s;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .personal-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-md);
+            }
+
+            .personal-card.featured {
+                grid-column: span 2;
+                background: var(--ink);
+                color: white;
+                border: none;
+            }
+
+            .personal-card.featured .personal-label {
+                color: var(--green);
+            }
+
+            .personal-icon {
+                width: 48px;
+                height: 48px;
+                background: var(--light-green);
+                border-radius: 14px;
+                display: grid;
+                place-items: center;
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .personal-card.featured .personal-icon {
+                background: rgba(0, 195, 7, 0.15);
+            }
+
+            .personal-label {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--teal);
+                margin-bottom: 8px;
+                font-weight: 600;
+            }
+
+            .personal-card h4 {
+                font-size: 22px;
+                margin-bottom: 12px;
+                line-height: 1.2;
+            }
+
+            .personal-card.featured h4 {
+                font-size: 28px;
+                color: white;
+            }
+
+            .personal-card p {
+                color: var(--ink-soft);
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            .personal-card.featured p {
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 17px;
+            }
+
+            @media (max-width: 840px) {
+                .personal-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .personal-card.featured {
+                    grid-column: span 1;
+                }
+            }
+
+            /* ============ DESIRE STRIP ============ */
+            .desire {
+                background: var(--green);
+                color: white;
+                padding: 80px 0;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .desire::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background-image:
+                    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 30%),
+                    radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 30%);
+            }
+
+            .desire-content {
+                position: relative;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .desire-label {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                opacity: 0.8;
+                margin-bottom: 16px;
+            }
+
+            .desire-text {
+                font-family: var(--font-display);
+                font-size: clamp(28px, 4.5vw, 48px);
+                font-weight: 900;
+                letter-spacing: -0.02em;
+                line-height: 1.15;
+            }
+
+            .desire-text em {
+                font-style: italic;
+                color: white;
+                text-decoration: underline;
+                text-decoration-thickness: 3px;
+                text-underline-offset: 6px;
+            }
+
+            /* ============ CTA / FOOTER ============ */
+            .footer {
+                background: var(--ink);
+                color: white;
+                padding: 80px 0 40px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr 1fr;
+                gap: 60px;
+                margin-bottom: 60px;
+            }
+
+            .footer-brand h2 {
+                font-size: 48px;
+                line-height: 1;
+                margin-bottom: 16px;
+            }
+
+            .footer-brand h2 .gr {
+                color: var(--green);
+            }
+
+            .footer-brand p {
+                color: rgba(255, 255, 255, 0.6);
+                font-size: 16px;
+                max-width: 360px;
+                line-height: 1.6;
+            }
+
+            .footer h5 {
+                font-size: 13px;
+                font-family: var(--font-mono);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--green);
+                margin-bottom: 20px;
+                font-weight: 600;
+            }
+
+            .footer ul li {
+                padding: 8px 0;
+                color: rgba(255, 255, 255, 0.7);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 15px;
+            }
+
+            .footer ul li svg {
+                width: 14px;
+                height: 14px;
+                color: var(--green);
+            }
+
+            .footer-bottom {
+                padding-top: 32px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 16px;
+                font-size: 13px;
+                color: rgba(255, 255, 255, 0.5);
+                font-family: var(--font-mono);
+            }
+
+            .footer-bottom a {
+                color: var(--green);
+            }
+
+            @media (max-width: 840px) {
+                .footer-inner {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+            }
+
+            /* WhatsApp Floating Button */
+            .wa-float {
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                width: 60px;
+                height: 60px;
+                background: var(--green);
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                color: white;
+                box-shadow: 0 8px 24px rgba(0, 195, 7, 0.4);
+                z-index: 90;
+                transition: all 0.3s;
+            }
+
+            .wa-float:hover {
+                transform: scale(1.1);
+                box-shadow: 0 12px 32px rgba(0, 195, 7, 0.5);
+            }
+
+            .wa-float svg {
+                width: 30px;
+                height: 30px;
+            }
+
+            .wa-float::before {
+                content: '';
+                position: absolute;
+                inset: -6px;
+                border-radius: 50%;
+                border: 2px solid var(--green);
+                opacity: 0.6;
+                animation: ring 2s infinite;
+            }
+
+            @keyframes ring {
+                0% {
+                    transform: scale(1);
+                    opacity: 0.6;
+                }
+
+                100% {
+                    transform: scale(1.4);
+                    opacity: 0;
+                }
+            }
+
+            /* Reveal animation on scroll */
+            .reveal {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: opacity 0.8s, transform 0.8s;
+            }
+
+            .reveal.in {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        </style>
+    </head>
+
+    <body>
+
+        <!-- ANIMATED BACKGROUND BLOBS -->
+        <div class="bg-blobs" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- TOP RIBBON -->
+        <div class="ribbon">
+            <div class="container ribbon-inner">
+                <div class="ribbon-tag"><span class="dot"></span>BNI DANCE CARD · 2025-2026 · BotPe Member</div>
+                <div class="ribbon-tag">Pune · Maharashtra · India</div>
+            </div>
+        </div>
+
+        <!-- NAV -->
+        <nav class="nav">
+            <div class="container nav-inner">
+                <a href="https://botpe.com" class="brand" aria-label="BotPe">
+                    <img src="https://botpe.in/wp-content/uploads/2023/01/BotPe-Logo-2024.png" alt="BotPe" class="brand-logo" />
+                </a>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#expertise">Expertise</a>
+                    <a href="#gains">GAINS</a>
+                    <a href="#industries">Industries</a>
+                    <a href="#sphere">Contact Sphere</a>
+                </div>
+                <a href="https://wa.me/919422594226" class="nav-cta">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 11h-6"/>
+                        <path d="M19 8v6"/>
+                    </svg>
+                    <span class="cta-text">Refer Me Now</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div>
+                    <div class="hero-eyebrow">
+                        <span style="width:6px;height:6px;background:var(--green);border-radius:50%"></span>
+                        Founder · CEO · Communication Automation
+                    </div>
+                    <h1>
+                        Hi, I'm <span class="accent">Rahul Mane.</span><br>
+                        I make business comms <span class="deco">automated.</span>
+                    </h1>
+                    <div class="hero-title">Founder &amp; CEO · Communication Automation for businesses</div>
+                    <div class="hero-company"><span class="pipe"></span> BotPe — WhatsApp · Instagram · RCS · Email · Voice Agents · Custom AI Apps</div>
+
+                    <p class="hero-bio">
+                        End-to-end <strong>Communication Automation</strong> on one stack —
+                        <strong>WhatsApp Business API, Instagram DMs, RCS, Email, Voice Agents</strong> and
+                        <strong>custom AI apps</strong>.
+                        Helping startups, enterprises and agencies automate customer engagement, lead generation
+                        and operations across every channel their customers already use.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="https://wa.me/919422594226" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z" />
+                            </svg>
+                            WhatsApp 94225 94226
+                        </a>
+                        <a href="https://www.botpe.com" class="btn btn-secondary">
+                            Visit www.botpe.com →
+                        </a>
+                    </div>
+
+                    <div class="hero-contact">
+                        <div class="hero-contact-item">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                            </svg>
+                            <strong>+91 94225 94226</strong>
+                        </div>
+                        <div class="hero-contact-item">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <strong>rahul@botpe.com</strong>
+                        </div>
+                        <div class="hero-contact-item">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                            </svg>
+                            <strong>www.botpe.com</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-photo-wrap">
+                    <div class="hero-photo">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYAAAAAAQwAABtbnRyUkdCIFhZWiAAAAAAAAAAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAAHRyWFlaAAABZAAAABRnWFlaAAABeAAAABRiWFlaAAABjAAAABRyVFJDAAABoAAAAChnVFJDAAABoAAAAChiVFJDAAABoAAAACh3dHB0AAAByAAAABRjcHJ0AAAB3AAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAFgAAAAcAHMAUgBHAEIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFhZWiAAAAAAAABvogAAOPUAAAOQWFlaIAAAAAAAAGKZAAC3hQAAGNpYWVogAAAAAAAAJKAAAA+EAAC2z3BhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABYWVogAAAAAAAA9tYAAQAAAADTLW1sdWMAAAAAAAAAAQAAAAxlblVTAAAAIAAAABwARwBvAG8AZwBsAGUAIABJAG4AYwAuACAAMgAwADEANv/bAEMAGRETFhMQGRYUFhwbGR4lPiklIiIlTDc6LT5aUF9eWVBXVmRwkHpkaohsVld9qn6IlJmhoqFheLC9r5y7kJ6hmv/bAEMBGxwcJSElSSkpSZpnV2eampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqampqamv/AABEIAZABkAMBIgACEQEDEQH/xAAaAAACAwEBAAAAAAAAAAAAAAACAwEEBQAG/8QAQBAAAgIBAwIFAgMFBgUCBwAAAAECAxEEITESQQUTIlFhMnEUgZEjQlOSkzNSVKGx0QYkNETBYoIVQ2Nyg+Hw/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AMiEa+9cP5UWqq6XzTU//Yioh9L9SA06NPppYzpqX/8AjRchodI1/wBLR/TX+xX0qWEaFb2ARLw/Sf4Wj+minqNHporbT1L7QRpzksGdrLMJgIWn023/AC9X8iOlp9Kv+3q/kQFbdjWCx5OUAh0abpeKKv5ETTp9M+aKn/7EdavLTwJ8zy0nl4YGrRpNFJL/AJWh/etCfE5+HaKKS0enlY+I+VH/AGFVauNGnU3mTl/kYWovlqLLJybbbzkCdRZC6zPlVwXaMIJC5xin9Mf0IisyzkOSxHPfG4A9EPLcmlz7AKC7pLPwE3mCXsd14r+cgcoQ6tlHC+ApRra+mKznsLUtvlhww21JdgIVcVjKXfOwrCcuB7fVlrG/YTJOMgC9L/dWPsG4JRi3Fc4ewqKz+o1zzJLs99wOcYLlLj2JjXGL3UXt3QMm8v78hLPR0yeF2yAtQXXhx2GVxUm0oRb7bHRfVW0+c8gVyddq+AGSrjJbRSl8IlQjiL6YLs/SmFJJzbzs1sApSz0+zA06ZaNNN01ST23rWxfrp0Ukv+Wo3/8ApowoNrPVLOec8lzS6t117rqljH2A146PRtZ/C0f00GtDo3/2lH9NCabo2Q9M8PHcdXa/pfIHfgdH/hKP6a/2GR8P0b/7Sj+mgobstRWwFePh2i/wen/pR/2CXhuh/wAHp/6Uf9iykFgCo/DtD/g9P/Sj/sDLw7Rf4PT/ANKP+xdwC0Bm2eH6NcaWj+mipbotMuNPV/IjYsiU7ogZM9LQv/k1/wAiA/D0fwa/5UXLIiWgE/h6P4Nf8qO/D0fwa/5UNOAV+Ho/g1/yoF0U/wAGv+VDWC2Ap0U/wa/5UC6af4Vf8qGNgtgB5NP8KH8qJVNP8Kv+VE5OyBWQyCfUmhaW5Zpi2Bf0s9kX4T2KFNbSLUYPABW2bGXq7MvBftrbRn314kBd0lHoTLfkZQzSV/so/YfPEY5zgDL1dcowfTHqftgxbrJpYeEi/wCLeIWQbrhOD9+lf+TDlNybzIAna2sOTQEZdPwwJN54I5QD5NZ22S4JTynnhrkV1fs8ezJjJcP8sAThp5TyiGsrC59gmtlKGW/3kQvVw8SQALYN5WGvbBOU9prdhRhx0tP7gBFLbLa+we0lh4yuGg3CPlvKaB8vKymmAneL6fYJPKJabW8W17kxj07NZjIAZtdwoPqjjsTPfnGfdIit4klwn3AU8r8wsdSj7obKOYqMl6k8bdyItYW2VndARJ/Q1wNSX4hS7TWwprMZY7LYjqeF8cAG8pNezOU/Um84x7hdUWuqXD5wQ60otde/CWOQH6e+eEm3jtuX6NWls1h+5k2p14TeHjZJ8HQt+4Hq9NNSSaeS7Fpo81otU4Y9Xp/0N3T2JxTznIFyIaFRkmMTAIhok5gKkirbEuSQi1bAZt0SrJF+6JTsW4CWQSyGALAYTBYAsBhMEDjjsHYAXFJst0LdFKEy1TYBqVLYsRawUa7lgcrVjkBljKN7TY2y3YpXWgeg0zSpj9ir4rq1VS1DDbW7fCE6bWJ0rHODG8U1Err+nr6ox57ICldbKbxl9Ocipe5OMvZNkNPfKAhdT7NoLG6XACzF7PcbCTkm5NyAGaa+3ZkqDw84/UnOVhrb3IxiWe3uAyD6ZKfHu12Jtjv1Lj3Ai8f/ANyHjp4WzABTwg4Tj3ROFlScUk+6GqmufD35XyACljeOWvvuC459Uf0Yzy3DfdZ78nJZazFP5TwwFxjniTT7pkxfTsm1nlPuN4f0dS+QHBSk8JrbgAZ/Um1jvlETjh5ispDOhpbDOhYXpxL/ACAXCMZQlnnHpfyKUHnfO5ajW4vDgcoPbO3s/YCnvF8ErGd+H/kWZVqSeORMk9sIAXHMEu62Cmn5cf0OWHHGMP3BblldmgIs3kt8/AOM7nY2z3Dis4l+oDNPPDxnf2ZtaHUYio5/Iw+n1ZRaqck1n8mB6Si/MsMuwlkyNHJTgmnv3NOp8AWESAggIYqxDWLmBRuRStRfuXJRtAry5AYU3uA2BDAYTBYAs7BJOABwTgJInAGYpbjYWtCEGgLMb5INaqSKyJAfLUykhMpt8kHMAZ3yqi1GTTZXi0+UiLZdUvsTXhJuXHb5An6eeDm3Lj/JAN92cs4y2BMo7rJO2HjDTOj3cX6kTlyk23kDotprbIzCksOtpMCP1elDehvDk3+bADy1jMcv8goOa+n/ADGqLSSWwTqTfpllALj1z7bBxrTe/wDlktU6afRjL+2RkNM85bYFVVSk9l+pMq5J5inh8pbmhHSyklhNIZHSYeOQMxVxS3jv9yVW5PEYyjnbk1q9Dh7bZ9txkdJ0v07e7AyY0PGHJNN8bMfHTPCUlle2OxprSR56Vn3ZPkAZk9LBRTjHLI/D79LTx7Gt5WwLp24AyZ0RjX6ov/Yr21KG6fUuyZtSo6ljGwqWmj+4kn9gMKVbbzj9AFFrKfJty0kHu1jBXu00F6kk9gMSxdM8vYOmyLfTjknULE8MTXtNMC3hR+2f0DUvLkskrpnTGffhk3KL6FjbGH9wNTw6W/UuHybEOxh+DyTk4ye6NyKwA+LCTFxDQEsCYYEgKl3coXGhd3M6/uBVmxbZM3uLbAlsgjJ2QCQSAQaAJInByJAyUiUhvQSqwASCSDUAlABXSBd6YNlroKesljb3Aqc7hZbWOyB7HAFzwdj3eWdnZJfcJRyBMY8YGKOVjGMhKOyQyMFj5AiNa9h9dWGm1n2R1MN2W6YOXKAXDTdeW/zLFdDjNYjxwvYdCtpbFmqGE/ncBEaZdKikoruFVQnhrOPksJZeHwNhHEUAMYdkhsa0iUhi4AiMEguklBYADpI6Rh2AEtewLj+o5oFoBDiA4j2tgGgEOON+5VtoVs3nhdy7JZ2FTW+yA894jT027cdilXD1G14lDMoprZdzNaxHGycXlMA9LF4nB7/AcsKLhJbe/sDBt+pbPAdrUlFvlrH3As+HOKuW+56KvdHmNLiuaeT0mmn11pgPWwSIJQEkS4CIlwBTv7mbqO5p3mXqe4FGx7i8k2vcXkAsk5AySmAxMNMUhkQGIJAJhJgKVYSrGRaCygFqsnyxiksE9SATKGEY+sl1XNdkbVk10P7GFfvawA7HfBPdI7uwJhhzS7dx0Wm1gTDljaluBZihkY7gw4GwQDqolmtYQqpD4bAWIDYvAqIyPYBsFl5Y1IXDgagCQSIRKAJBAoICTjiAOAaDYLABgSQxgMBbAaWNw2BMDP18VJLG5izTUnDv2PRXRyvdmLqa0rnICpl19M87J4YyOJvC47C3vW3LjPANcsy6U8YWz+QNJJWUpNpSjumanhFznFwfKMGFnVDd+pcml4PZjUYfcD0S4JREd0EBKIlwEiHwBTvRlarua9/BlaruBlW8gDLeRYHEkBIAkGgEGgDQSAQaAqq8nz/kzvMZPmS9mBorUfJPn/Jm9cvY7ql7AXrL8xaM2bzY/uMzLAruAytdVmBYdT6bEwHyAcFsxsOULjtsNiBYrew+HYrw7FqpZAs18DorcVDgfBAOgthkUBAagGRGRFoOIDFwSQiQJQaAQSAk444CCGScwAYLCYLAWxc9xjFvkBM01F4MrxGvp/I2JIoa1eZCX/p3AxnvFL5EJdL6vnA6cXFJ/mKlltpd9wGNuOPncv8Ah08XVtdnhmfNP0tFzw99N8U/cD19f0hAVfSgwCRD4JRD4Aq38GVqu5q38GVqu4GXb9QsZb9QsCSUQggJQaAQSANBAIJAUPw/wEtP8Gi6lklVIDOWn+Alp/g0VUglWgMyVGIvYzZ7Sa9j0dsF5cvseds/tJfcCXwnjsB3CcsxS+Ae4DI8j4CIbj47IB9fJbqRVq5RbrAsxQ6AmsfEB0BqFQ5GoA0HEBBxQBoJAoJASgkCgkBJxx2AIIZLIYAsCQTBYAMW+Q5C2sgQylZFSU4vh8suS2RWuxGOQMPWbWNdvYqQk8tlzVrNkmU+nOyAZGXU3nfBe02HbBruZieM47mloN7qwPWad5rj9houhYgvsMAJES4OREuAKt7MnVPk1dRwzJ1XcDNt+oAOz6gAJQQKCAlBIFBICUEgUEkBL1G/J34j5Mvz/k7zwNT8Qd+I+TL887z2BpWX5g9+xiz+tv5Hu94K73bA7tkg5exwDax6FQWwyLAs1cot1lKp7lyvdpAWqixFCK8LG5Yg0wGQWByQpSSeB0GASW4xIhBICUiTjgJRKByEgDRxGTurAHAtESsQPmL3AloBo6Vi9wfNXuAMhcmHOUfcXJqSymAMhNkU4tPuNYElsBhaldClkor6ZGt4lU1mSMjjIAI1/C49WorZk88G34LHqvjtwgPT18Bgw4CAkiXBIMnsBU1BlanuamofJlanuBnWfUDgZPkHAEInBKRIEIlHHIA0HFZBih8IgedOJOA4444DgXyEc1sAJBJAD4fSg0wK/pQYDa5pdxy1UY/TuyliUnsSq5P4AuLWd2+Q4eIOLzkpx085PEd37lqrwudizKxANj4lvlyyy1T4nF4bexQ1Hhfkxz5ia+XgpdPQ/qyvuB6unWwnjDLcLovh5PHQvln6ky5Tr7ItbvAHqcnZMqjXxcVvuy3G/qAs9S7nebFFdylLgr2TceW9twL1uphXDqlJIzr/ABmuEulb/Yz9bqPNlzsuDNnFOXdv2QGxPxacltiK4y2V5eKTz6ZZed0t0Uo0yeHJRSX95lin8P1qPUpt9oVtsB3/AMWbllvHsmTLXJSUozccrhledmlm302LC7Si0SqodOelSj7xeQGy8Rm0k3x39xul1z60mmot/oDpYUT+lrK7MetIsvdb8AXYy6mE1sDRW0sN5wOktgMnxVfskzCe0mj0Hisf2O/uYvQpKTS7AIrypo9L4LBSXmYw+Dz9MZTmordnrvDqPJ08I9+4F+PBJBIEsCb2JbFzewFXUPkzNQ+S/qJcmbewKk+TiJPclAccccBxKIJiA2tFmuImot1IDyhJBwEnHHAcSccBDQL5DBkgHVfSgwKvpRZrr6kAEUkS7IwXyHKpxK9kWASutlLEGoobfDUQqUpWSw/kVpVHqxNtfJs1wquo8qyaa9wMajprvhZqap3Vd49WMl3w3w78fZc4uVcVvHvj4Grw719MdRHof3ybehjVpdOqqIyk3y3tuB5rV+HT00+m2O3aUeBUtNZCHXH1Q90eo1MLL3iUqo+/fJVu0rplO3qh0TWJQisJgYemtasSb2Z6bSQjKuL74PPOhK5dKxuei0TXSkBcjUkmUdZV1RajyaOfSV7FkDz12klBdTX5iq6G2uiOcvGexv6mrzdO44xjfYz4qdcXBTWPZpAE/CFLRzlJud3Tt7L7IxqVdpbY6iiUVOHZnoKNVZDZtNfYVZpNHfJ2zzD36Xj/AMAZ/g1U7/EHOSTTTc8rbct+I+G1VydlGanntwX6Z06avo08Vvy+WV9T13ZcstgZdVM3PM45x+/Hk06IyeFux2noUYrK3LcKl2QA1wwtyZIdjYGSAy/E4Z07fODFpUpSlCMfqPSa2vr00/sZvhVdfXKUsJoA/D/DnXKM5rc3ILAiGHjHYsRAM4g4CGxNksIZJla6WwFTUSM66Ra1EyhZLcBbe5KBySgDOBJAkmIIcQLFRdqRSq5L1QHkDjjgJORxKA4LpJitxsYAKUQLFtktuGI5KtnGAG0r0o0NPHYo08I0NMwH+R1oXbo/Tsi/Sk0O6E0B56emnGWYoOpyhs0zalTjhC1Uu8f8gKlNnS9otsvVStsWFFpBRglwg02togFXCK3lu37iNZapehcDJz6Y/JUmm22wE9PrTNLRS4M4u6F7gaq+kWxkV6QO4ANYYm2iuXK2ZZwQ4prDAo/g8f2cvyZzo1CX0xaLXS4jYzAoRrvz9KQ2Gna3k9y7nJKiAmFeBqQSjgnAAsVIZIVJgDPDqnn2MbS1/tJJN8mxN/spfYpeG1p1ym+WwLWnXSyzETjDQ6PABo5nLg58ALm9ilfLZlux7GfqHyBRvlyU5sfe9ypJ7gTkJMWmEmAZIKJAIOItDIAWai9UUqi7UB5LyzugueUT5XwBT8tkqtlvyvgOFOXwBXhUOjXsWI1fBLgwK1qxBlCRoS3TRQsjiTAbU/Si9p5YaM+l+n7Fyhga9E9i5W8mbRLYu1SAs9OQegKDCfACnBANew7GWR04Aryj3ZVvlguzWY5Rm6mXqaADOWaOhWGZVDbswzY0iSaA0V9ID5DX0i2B2Q0soU2MreUAWDulBnYAhII7BwEgtnZBbAGTEyGSYqTwgE6ifRp5v4E6CT8iKQHiVmKeld2O0kenTR7PAFiMsyHx4K9McFmIBI58EpHNAV7eDO1Pc07FsZ2pjyBlX8sqSLl8eSpJbgQmEmAEgDTCARKYBoZAUhkGBbqLtRRqZdpYGV0IlQQvzAlYAzoQyqCyI8wOu31AWfLQFkEkSrQJzyBRa9yndFqf3Lb5EalZ3ARS/U0W6nuUovFhare4GnQ8pF2pmbp5cF+pgXYsNMVB7DEAZ2DlwEtllgIvahXJvbYw4vrm5PuX/GbnGhxXcx6r0sPsBcpX7c2NMuDCq1MVZnKZuaS2Mo5TA0IrKFzWAoTyuRV90a4tyaA5bkwypbcMorxPTdXSrE2XNNNXPqXAFqLCBxglAccziGBDYMmS2LkwIkxFkthsmU9TPpi2vYDO11vmWRh2TNDRp9Cy+DIhm3Ur7m9VBJJIB8FkbFAxQyKAlIlolInACZxyilfDZmi0V7YZQGFqK+TPsjhm1qa+TLujhsCoSiZLcEAkEgEEgDTDgxaDiBaqZepZnVsuUyAxPMOVpU6zusC55oULcMo9ZysaYGorQnbkz4WsZ15AY5ewE1mODjllvCQFSS6Zj63lIDU1yjJNrGTqnsBeplwaFM9zKhIuUWAatbHxZRos2wyzGeAHpnTnsJc8MXO1J4b3AreI1ebEwraJQfc9G5xfLKWthFQ6tsMDD6mmXtHr5VPDexXkoOfwgqqoeZGL/eYGzT4lOcsQj1NlicFdFfiJZzv0plXUOnRU/ssKeFnb3K9mtTrTj9fTh490wNSvw3S2PPl4wadUI1xUYrCXCMrS61Zim85L61MMJJoC3k7JXlqIxXK+Ao2xkspoBuSGDkhyAlsXJ7HSkLcstsDpPCM/X24g8Fycvgytd6m1nZAI0nq1KT23yb9PCMPQJO7dbm7VwA+I2IuIaANBAJhAcxVi2GsXPgDO1MdmZOojuzY1HDMrUrkDPmtwBlnIsDgiCQCQSBQSAdWy1UypAtVAebOOJA4444AosbFnUaay2SwjTq8OcI9UgK1NErGamm0UIrqkhNLUZYiixbqOmOEBneNdKcVFcGZB4L2vl5kGUIAWa3kdXPpeCtF4C6twNSm0sq7HJlV2YSQc7cdwLt2qUXtLKKVuslKaSfO5Una3HJWlJt5bA01qZdLWVu95e4ErJT9MpY7fkU42N47DFhrkCGvWmt17D9NRZOzrWPS+xFMFPZ4SL9U66kltkAdTpbp6eycovqlLO/ZGdTW8JPZ5/Q3ZahTplBSe6KdOmry+qWU+wFaqcoS9OW+npTX3/wD2No1Fik2syW+z7j7IQrh6Ek+y9hDlGutxUl1PlgHLWWdLw3hPKT9hum10urDknF78mTdZ0vZvAFdrXfvkD12m1XmRWe/A/q/QwdDftJSeMYwjYrmpQTTAY5b7gOeMgzl8J4Kl1rjFPuwHTu2ks7lDUtPd9xkJdT6pd1gqaiTcn8AN8OfrcjcpaaRm+E6RzodjXL2NCNUoAWosnJW65IlTfcC0mEmKg8jMgTkCbCFz4Ap6h7MytQ+TS1TwmZOoluwKtgsKTyCBxKOOQBIZFAIZABkEWa0JrRarQHlgoxcuFk09F4RZdiU1hGxV4XVTHdAecq0VtnbBf0/hijvM1JdFX0xK105S74QBQlTRskmwp3uyOOEUm1F5J81v7AHKShsuRNlh3Vy2Kby8gRZvWzPxiWDQlusFPULpnsBP7ux0U29kRB+kJPYAoywFJ9Qlyy8BxlhgR09eFENaR2Ryga3iee/+he0jbfq3ytkBnLTPqa6sDq9KpL62mWtVUnN9P1FeFjT6XswHVaBPfzJP7F2Hhlcv3rePcr0XJSXwalGpf3yAuHhFfT1eZdj/AO4ZHwupPauTb7uTLDubit9kw46lrG/AFRaGMc9cYrHut2LlXVB7Qj+hYvtdk8tilU5byewCZ6arUNRcV+SMjXaGWmsfTvE9LCEYxwluV9XVG2txlndewGBppeuC93g39PJxioy3aW5g1Q6bunO8ZGq7+qxdsrH2Afdd0y2ez7FJ2t4T59mFZLM5uTSwI+q/nZcgNk1Ho3eO4iKd16iv3ngmye735LngmmldrPNa9EO/yBvaSlU0RguyGuITW2xyAW4RZ3lR9hjQLeAB8vHBCYcZZBtjjdAcRLgGMznICnq47MxNTFps37t0zI1cVlgZrOCnyCByCSIQaAhIbBEJDIxAbWi1WivWi1WBrRhGCxFYE3vYtSWxWtQGbfyVLC/dDOSpZAClNOTBl6I4LLgVbnuB0pYgBEW5OT+Bi2iBMd2VNRvJsuR2hJlG1+oAE+wTYDOANS33OU0strPsA2RlAMhJtv3fcv6e7EFFZwihVFyew+uSx0+YBoTlGXS031JclW+pp5GVttrfY6yblLCWVwgKqck9nj7jY6q2t4i1kG2OJ9L5BlGLfOJZAsfj9Uu8ccEx1upae6zjOMciPpcYvmW7f6hVRbksdtgLUNXOaUurf24LdFtjkoyxuZzq6bMPKa9u5paNS6VOW0uFnugLtX0rL3ZW1lsVzljLZKCabzjdoy7rG5+8HthgU7X02OWPq9hi1ClGOW+pbfdC7VltPdLuKT9eNmBbut9Sk+/AqEvreW9+QbpYSa57gKeFxs9wHxjKySjHeTeEev8ADtMtLpYwx6u/3Mb/AIf0DaWotWN/Sj0aA4HhhHNAdyBJbBohgV63ixoe11IrLbUYLaAp2Uyi8xESslHaSZqNJi50xl2AyrLsoztU85Nq/RKS2MzU6KyOcbgZE+SB11bi90JAlBxAQcQHQHQjkTAs1gMhEdBAxQxIDXYi1FloVYgKNkSndE0pQ2KlsMyAp2R9Jn6hYNacNihfVmQFKMewcucDIw9TAa9YBzXTT9zPs+o0NTtBL4M6zkAZLuQgm8rpQtbMCWiA0RLnIHRXVsh9UlDDaTWe3cQmtk20vgNOOcdTaAtwalFylnHZZCUlF7POCup9SUUuOEEniPy/9ACm9nLuLpz1qUnsiHNpdPf3Jri5elPC7gOtcpTTX1NbFiD8uEG0o9b+n4YqHTKaWWlnGfcsemy7qlthZXwAc5qM3ZJZXCi+UNsuzUnsvjPDKGqsUrEovCzt/kd17SxtsBaesU8vvwmU3JvZPD5QlTzHHfswMtvOe4B9TafU91tgFxaXPD/QhJuDaeGTnGc5yuZe4Eznxn7FvwzRS1WoS/cz6vsVa6Xdb6Fzvg9V4Np/J00cxxJ8gaGnhGupQisJcDUDHbIQEkEkAcCwgWBXw3qMllCIb2segCOIJAgGVcZLdBHAZ2q8Nham0sMxtR4bbW3hZR6oGUFLlAeNlRZB7xZyWD1lmlhLmJTu8MhLhAYkEWKx9nhtkfpYjy7Kn64sCzAYitCafA1TA3QJoNkNAImvSVZw3LskInECrKGxWtp2bNBQzsRbVtgDEdeJcCvK/aI0bq8TF1V9Vr+AKmprb/Qy7YtSPR20ZyY2sp6bOAKXDYtrDHTj6mKs5A5Ev25BQWABSySlhZeGc1ggAo5z3HPaOEJTzxyGoTk+iEXJ5xtywIfqx8DovCyg5aDVwipSolj4WRL9LcZbNdmBZ07w+rHPH2Osv5fC7L4EQc+rCZFjyk8/cCfMT+vj4O6nF4ecAS3xnjk5J7/KAmCcpYSeAnHGy2w8PIKljLTD6nJuWc5SyAtc7sOtSnu1lNYIhTOyeIrKzyalGnVNai+ZPCAs+BaXq6n08HooRUYRSKug0601ePctr6QJXJJC5JAkgkgDmBLZMMCfDAr1SzZIsxeSrpl6pfcfF4lgBpxxwEEnYIAkkg4DjsHHAC4r2F2UQmsNIeQ0Bkarw7mVWzM6atpliax8np2ivfpoWxaaAsHEkMAJCprYcxU92kgOqh3OnDI5LEcAyWwGZqo4+52mq6Y78sZcuq3HsNjHYBcq8mTrqM3xWDfUSpdSpahPAHltRXidjXZlWa9OTY1unbVs8YXUZVqw3H2ASg0LRd0mgu1Lyl0x92BXS6nhLLNbw7wV3tSvbUfZF7R+E11NOXql7s2KoxrSSAovwbSqKUao/oK0/h1Oitcoxe/vuaOp1UKI+8nwkKqg7vVY8t9uyAbCcGsbCtRodPqf7SuMvnG4XkYeVsFGUo/UvzAy7v8Ah+mf9lZOD/UoX+BaqtNQcbF98M9MrM8EOxdwPGW0WVPptg4PsmuRLliCglj3Z7SdddyxKKa9mZ+s8CouTlV+zn2xx+gHmovp+7LFNLsb2wpPgd+ElRa4WxxJdi1VBJAHRVGEdkHSndrIRS2i8siUumLLXgS8x2yx3A28L0krhnP6Uzl9LAlEgx3WQgOOOOA4CXDDBfcCvpfql9wrH02Jg6fa2aC1S2T+QHxeUSLqeYoYBxD4JOfAEJkgrkIDjjjgOJOIA4hokhgSQzjgBk8ICldUnI65/uruMhHpikAQFn0hi7fpYFHGZtlmtbCYrMmWIYwBMVuC4Zsz8DILLCxu/sBi6yhzoUEvqkYGr00oXuEVl54PYWxShFvhbmNpVG++y5rZvb7AU/DvB8tTvWfg3q6Y1xwlsRGcY7LYiVm2cgMlLC2Kd+rnGXRCLbZ1ts2sQQVNHU05bgLpom35lz6pPv7F2uaixypj04BlRkBkZqQWEypKuyveLyvYKnUJvpe0l2YDnUmIuhOKzFdXwWetEOSYFCnUqWVhprsy3XLKQuymM3lrf3JUXXut0AOu09eoq32sj9L/APBkYcW01hrsb8cSw2Rq9FVqV1fTNLlAeb1Emq2za8ApdWmzJby3M7U6C9aiFco5g39S4Z6DTx6YwXssAHKWGl8kr94C14mvuMjywIh9ISIRKA4444DiGScBVT6dS17har+zA1K6LYT+Q796WBOneYIeVdK/Qi0gOOJIAB/UEgJfUEgCOOIbAk45EgQyCSO4Ay2Ji8oiXAEJcoCVHqsz2Q0iKwjm/YCWxV307BYzyDPgCtX3yNjtyJushTFuTSMTxDxeU5OFDwvcD0EtZRVtOyKf3H12wtr665KSfdHhHKU3mUm2eo/4es69F5f91gN8Yt8nSKCfrs9K/wDJSqhGFaUeyFeMajzfFHFP00xx+fcClyu2T9IFlW9TxHd/6DoV53ludXSoYGpxigAdXwWK+lIqX3NLYo2aqyKe+AN9Si+GGmjzWn19s28SWxeq1zxu8v4A1pRTEX6SNifZ+6F16ix9ixG7+8gM6zz9L9Sc4e67EQ1kG9pGo3CaxszN13hEbZeZRLy5/HDAsQt6sYHRMau67RzUNTFx/wDV2ZqUaiM1lPIBqL62orcVbq4RfTLKkuzLVcl1ZQGs01Gqh02LEu0o7NAV69SrLIxW7bL+MRWOxm6PTQ02qgotybT3k8s01w0AFmOpZGLn8hFilKe3ZDm8RTYBEIhSjJbNMJAcSQSBBxxwCtRDrrYuX/T/AJD5/SLmv2TQCNG8rBdRR0m0mvkvLgDjiSGAufIS4AnyHHgAiEjuSUBJBxwHcEI5kgDLgrV2xVrTZZksrBSso8ufV2YFxWRfDOc4+4FPT0rYY4p9gFT1FVf1TSM/U+K1RTUH1P4H+IaSN9eEtytT4XCK3QGNq7tRqm85UfYoyqlDk9bLRQUdooyPEdMoLKQGVA3vAr40abUSb3jHqS/IwFtLBf8AD8+ZLK6ouLTXuAF0/Mtk4vLlyzS0cHXBMzdPW1dJNcM1FNQhhsB0rmivdrIQTzIp6q+ybUKeWN0nh9eevUz6n7AJnrrLcxqrb/Iq306u1pNYz2PQ+ZTCPTRUvvgCNXU+qXIGXo/DXBdU22zRq03RJPBZhBx4QTTa5wAytJrcZ0orxjYntLJErZ1v1xePdAWGscCpWWJ4i2CtTW1tJHK2Mt08gMcVdBwuipJ9mULtBbpsz0knKPeDf+hpVtSQbi1ugMavxPpfTPMZLlMt16x6jaCeP7w/V+FUapqxrE13XcGFHkQ6MY9gJXV+Kofs2maC4bM9Npp90y9XNTqTXcAa95SB1k1XorJPbERqxGTb9jE8c1U5Q8mvPT3YFTwnxGVV/RbJ9Lfc9PCSlFNPKZ4Npp57mt4b4xKhKu7Lj7genOK+n1tF8U4TQ9ST7gSyCcnbAQ1kia2wTle5D4ArVJK1lpFeC/assICTmcc+AFS+pDEL5mMQEnHI5gccQSByOOOAgVqFmtjSJbxYFfTSyix2KWnl02Sj7MuJ7Act8nNI6Pc5gBPgyPE45izXlwZ2vh1RYHmJrE2XfDrOibb4wV9RW1Ji4SceHgDSUow6rHzJ5Kt+r6vTF7sTLdbttew6nw+5w86UMRW4FnQ0bdc2adVKks9irWkqkXdNLC3AbCiK7DfLSXASlFoGViXcAGsExjkHzY+5KnD3AZGGCXDq2aIVkfcYpLAFLUeH1XJ5WH7ozLdJq9FvBuyv/NHokkd0pgYWm8TjxLZ/Jo1a+uSw2dqvC9PqMtx6Ze6My3wa+vLps6l7MDcWoh07NYESs8yWzMbT6bWecoWpqK5NiMFGKSQEBQslW308PlHNbAgXEnNeoRdo4Wcodp59UcPlDQMizweuXGxWs8Cb+mR6DBwHnY+DXVyzGzH2NHSUTr2nZJmg0KxiQDIxWCehHRYQEdKIfBJEuAEwX7Rj0JgvWxyAkiRJEuAAjy2GDHgJASRydL2OQEnHHAccccB//9k="
+                            alt="Rahul Mane, Founder & CEO of BotPe">
+                        <div class="hero-photo-bg"></div>
+                    </div>
+                    <div class="hero-badge b1">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/></svg>
+                        </div>
+                        <div class="badge-text">6 Channels<small>WhatsApp · IG · RCS · Email · Voice · Apps</small></div>
+                    </div>
+                    <div class="hero-badge b2">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                        </div>
+                        <div class="badge-text">AI Agents<small>Voice + chat, on every channel</small></div>
+                    </div>
+                    <div class="hero-badge b3">
+                        <div class="badge-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                        </div>
+                        <div class="badge-text">Meta Partner<small>Official Business Solution</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUEE + STATS (folded into hero block) -->
+        <div class="marquee">
+            <div class="marquee-track">
+                <span>
+                    WhatsApp Business API <span class="dot-sep">●</span>
+                    Instagram DMs <span class="dot-sep">●</span>
+                    RCS Messaging <span class="dot-sep">●</span>
+                    Email Sequencing <span class="dot-sep">●</span>
+                    Voice AI Agents <span class="dot-sep">●</span>
+                    Custom AI Apps <span class="dot-sep">●</span>
+                    Conversational Commerce <span class="dot-sep">●</span>
+                </span>
+                <span aria-hidden="true">
+                    WhatsApp Business API <span class="dot-sep">●</span>
+                    Instagram DMs <span class="dot-sep">●</span>
+                    RCS Messaging <span class="dot-sep">●</span>
+                    Email Sequencing <span class="dot-sep">●</span>
+                    Voice AI Agents <span class="dot-sep">●</span>
+                    Custom AI Apps <span class="dot-sep">●</span>
+                    Conversational Commerce <span class="dot-sep">●</span>
+                </span>
+            </div>
+        </div>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-number">6<span class="suffix">×</span></div>
+                        <div class="stat-label">Channels on one stack</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">550<span class="suffix">+</span></div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">14<span class="suffix">+</span></div>
+                        <div class="stat-label">Years in Tech &amp; Automation</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">₹10<span class="suffix">Cr</span></div>
+                        <div class="stat-label">Revenue Goal 25-26</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container">
+                <div class="about-inner">
+                    <div class="about-side">
+                        <div class="section-eyebrow">About Rahul</div>
+                        <h2 class="section-title">From <em>40 KG heavier</em> to a 14-year automation veteran.</h2>
+                        <p class="section-lead">A technology entrepreneur with one obsession — making business
+                            communication effortless, intelligent, and infinitely scalable across every channel.</p>
+                    </div>
+                    <div class="about-prose">
+                        <p>As the Founder &amp; CEO of BotPe, I help startups, enterprises, agencies, and growing brands
+                            automate customer engagement, lead generation, support, and business operations through a
+                            single Communication Automation stack — <strong>WhatsApp, Instagram, RCS, Email, Voice Agents
+                            and custom AI apps</strong>.</p>
+                        <p>My expertise spans WhatsApp Business API, Instagram and RCS messaging, AI-driven workflows,
+                            voice AI agents, CRM automation, custom software development, digital marketing systems, and
+                            scalable communication infrastructure. With a strong vision for simplifying business automation,
+                            I've worked on solutions across eCommerce, healthcare, education, real estate, finance, and
+                            enterprise services.</p>
+                        <p>I'm known for building practical, growth-oriented systems that combine technology,
+                            automation, and user experience to deliver measurable business impact. Beyond technology,
+                            I'm passionate about business growth, branding, product strategy, high-performance systems,
+                            luxury automobiles, gaming, and emerging digital ecosystems.</p>
+                        <div class="about-quote">"We helped save a baby's life using AI and WhatsApp automation for the
+                            Government of Maharashtra — ensuring critical medical assistance reached on time."</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERTISE -->
+        <section class="expertise" id="expertise">
+            <div class="container">
+                <div class="section-eyebrow">Communication Automation</div>
+                <h2 class="section-title">Every channel, one <em>conversation</em> stack.</h2>
+                <p class="section-lead">Six channels, one outcome — businesses that talk smarter, sell faster, and
+                    run themselves.</p>
+
+                <div class="expertise-grid">
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.50002 12C3.50002 7.30558 7.3056 3.5 12 3.5C16.6944 3.5 20.5 7.30558 20.5 12C20.5 16.6944 16.6944 20.5 12 20.5C10.3278 20.5 8.77127 20.0182 7.45798 19.1861C7.21357 19.0313 6.91408 18.9899 6.63684 19.0726L3.75769 19.9319L4.84173 17.3953C4.96986 17.0955 4.94379 16.7521 4.77187 16.4751C3.9657 15.176 3.50002 13.6439 3.50002 12ZM12 1.5C6.20103 1.5 1.50002 6.20101 1.50002 12C1.50002 13.8381 1.97316 15.5683 2.80465 17.0727L1.08047 21.107C0.928048 21.4637 0.99561 21.8763 1.25382 22.1657C1.51203 22.4552 1.91432 22.5692 2.28599 22.4582L6.78541 21.1155C8.32245 21.9965 10.1037 22.5 12 22.5C17.799 22.5 22.5 17.799 22.5 12C22.5 6.20101 17.799 1.5 12 1.5ZM14.2925 14.1824L12.9783 15.1081C12.3628 14.7575 11.6823 14.2681 10.9997 13.5855C10.2901 12.8759 9.76402 12.1433 9.37612 11.4713L10.2113 10.7624C10.5697 10.4582 10.6678 9.94533 10.447 9.53028L9.38284 7.53028C9.23954 7.26097 8.98116 7.0718 8.68115 7.01654C8.38113 6.96129 8.07231 7.046 7.84247 7.24659L7.52696 7.52195C6.76823 8.18414 6.3195 9.2723 6.69141 10.3741C7.07698 11.5163 7.89983 13.314 9.58552 14.9997C11.3991 16.8133 13.2413 17.5275 14.3186 17.8049C15.1866 18.0283 16.008 17.7288 16.5868 17.2572L17.1783 16.7752C17.4313 16.5691 17.5678 16.2524 17.544 15.9269C17.5201 15.6014 17.3389 15.308 17.0585 15.1409L15.3802 14.1409C15.0412 13.939 14.6152 13.9552 14.2925 14.1824Z"/></svg>
+                        </div>
+                        <h3>WhatsApp Business API</h3>
+                        <p>Enterprise-grade WhatsApp infrastructure with Meta partner-level access.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </div>
+                        <h3>Instagram DMs</h3>
+                        <p>Auto-reply to story mentions, lead forms, and DMs — at influencer scale.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                        </div>
+                        <h3>RCS Messaging</h3>
+                        <p>Carrier-grade rich messaging — the SMS replacement Google is rolling out.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </div>
+                        <h3>Email Sequencing</h3>
+                        <p>Cold-start nurture, transactional, and AI-personalised broadcast — all native.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        </div>
+                        <h3>Voice AI Agents</h3>
+                        <p>Inbound + outbound voice bots that book, qualify, and route in real time.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                        </div>
+                        <h3>Custom AI Apps</h3>
+                        <p>Bespoke agents, RAG pipelines, internal copilots — shipped end-to-end.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        </div>
+                        <h3>Conversational Commerce</h3>
+                        <p>Sell directly in chat — catalogs, carts, payments inside WhatsApp.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+                        </div>
+                        <h3>CRM &amp; Workflow Automation</h3>
+                        <p>Stitch every tool together so leads, tickets, and tasks move on their own.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                        </div>
+                        <h3>Digital Marketing &amp; Growth</h3>
+                        <p>Performance systems that turn ad spend into predictable pipeline.</p>
+                    </div>
+                    <div class="expertise-card">
+                        <div class="expertise-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h3>Lead Generation</h3>
+                        <p>Hyper-targeted outreach + AI qualifiers that fill calendars.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION -->
+        <section class="mission">
+            <div class="container mission-inner">
+                <div class="mission-quote-mark">"</div>
+                <p class="mission-text">To help businesses <em style="color:var(--green); font-style:italic;">automate
+                        conversations</em>, accelerate growth, and build scalable digital ecosystems powered by AI and
+                    automation.</p>
+                <div class="mission-sig">— Rahul Mane · Founder · BotPe</div>
+            </div>
+        </section>
+
+        <!-- GAINS -->
+        <section class="gains" id="gains">
+            <div class="container">
+                <div class="section-eyebrow">GAINS Worksheet</div>
+                <h2 class="section-title">Goals · Accomplishments · Interests · <em>Skills</em></h2>
+                <p class="section-lead">A BNI classic — but delivered the way BotPe knows best: as a conversation.</p>
+
+                <div class="gains-chat">
+                    <div class="chat-bubble incoming">
+                        <div class="bubble-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>GOALS</div>
+                        <div class="bubble-text">Revolutionize business automation with <strong>WhatsApp API and AI-driven solutions</strong>. At BotPe, I strive to help businesses automate, scale, and enhance customer engagement effortlessly.</div>
+                        <div class="bubble-meta">10:24</div>
+                    </div>
+
+                    <div class="chat-bubble outgoing">
+                        <div class="bubble-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>ACCOMPLISHMENTS</div>
+                        <div class="bubble-text">Proud to have <strong>helped save a baby's life</strong> using AI and WhatsApp automation for the <strong>Government of Maharashtra</strong> — ensuring critical medical assistance reached on time. At BotPe we've served <strong>550+ happy customers in just one year</strong>.</div>
+                        <div class="bubble-meta">10:24
+                            <svg viewBox="0 0 17.1 8" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M14.9.8c.2-.2.5-.2.7-.1L16 .9c.2.2.2.5.1.7L9.4 10c-.3.3-.8.4-1 .1L7.3 9c-.2-.2-.2-.5 0-.7L7.6 8c.2-.2.5-.2.7 0 0 0 .2.2.5.4L14.9.8zM11.6.9c.2.2.2.5.1.7L5 10c-.3.3-.7.4-1 .1l-3-3c-.2-.1-.2-.4 0-.6l.3-.3c.2-.2.5-.2.7 0l2.4 2.3 6.2-7.6c.2-.2.5-.2.7-.1L11.6.9z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="chat-bubble incoming">
+                        <div class="bubble-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>INTERESTS</div>
+                        <div class="bubble-text">Deeply interested in <strong>AI, automation, WhatsApp API, and digital transformation</strong>. I love exploring innovative tech that helps businesses streamline operations, enhance engagement, and scale effortlessly.</div>
+                        <div class="bubble-meta">10:25</div>
+                    </div>
+
+                    <div class="chat-bubble outgoing">
+                        <div class="bubble-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>SKILLS</div>
+                        <div class="bubble-text">A toolkit built over 14+ years.</div>
+                        <div class="chip-row">
+                            <span class="chip">Automation</span>
+                            <span class="chip">AI Solutions</span>
+                            <span class="chip">API Integrations</span>
+                            <span class="chip">Business Scaling</span>
+                            <span class="chip">SaaS Architecture</span>
+                            <span class="chip">Conversational UX</span>
+                        </div>
+                        <div class="bubble-meta">10:25
+                            <svg viewBox="0 0 17.1 8" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M14.9.8c.2-.2.5-.2.7-.1L16 .9c.2.2.2.5.1.7L9.4 10c-.3.3-.8.4-1 .1L7.3 9c-.2-.2-.2-.5 0-.7L7.6 8c.2-.2.5-.2.7 0 0 0 .2.2.5.4L14.9.8zM11.6.9c.2.2.2.5.1.7L5 10c-.3.3-.7.4-1 .1l-3-3c-.2-.1-.2-.4 0-.6l.3-.3c.2-.2.5-.2.7 0l2.4 2.3 6.2-7.6c.2-.2.5-.2.7-.1L11.6.9z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TARGETS -->
+        <section class="targets">
+            <div class="container">
+                <div class="section-eyebrow">2025-2026 Targets</div>
+                <h2 class="section-title">The <em>numbers</em> I'm aiming for.</h2>
+                <p class="section-lead">Audacious goals, sized for a SaaS company that's just hitting its stride.</p>
+
+                <div class="targets-grid">
+                    <div class="target-card">
+                        <div class="target-label">Revenue Goal</div>
+                        <div class="target-value">₹10<span class="unit">Cr</span></div>
+                        <div class="target-sub">Building toward a meaningfully scaled SaaS business.</div>
+                    </div>
+                    <div class="target-card">
+                        <div class="target-label">Average Deal Size</div>
+                        <div class="target-value">₹30K — ₹5L</div>
+                        <div class="target-sub">From SMB chatbots to full enterprise communication stacks.</div>
+                    </div>
+                    <div class="target-card">
+                        <div class="target-label">Customer Growth Target</div>
+                        <div class="target-value">3,500<span class="unit">accounts</span></div>
+                        <div class="target-sub">7× growth on top of last year's 550 happy customers.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section>
+            <div class="container">
+                <div class="section-eyebrow">Recent Customers & Acquaintances</div>
+                <h2 class="section-title">Last 13 brands I've <em>worked with</em>.</h2>
+                <p class="section-lead">A snapshot of the kind of companies BotPe is helping right now — across
+                    industries, geographies, and stages.</p>
+
+                <div class="customers-grid">
+                    <div class="customer-card">
+                        <div class="customer-num">01</div>
+                        <div class="customer-name">Astro Arun Pandit</div>
+                        <div class="customer-tag">Spirituality / Media</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">02</div>
+                        <div class="customer-name">GemsMantra</div>
+                        <div class="customer-tag">Astro / Retail</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">03</div>
+                        <div class="customer-name">ABIL — Avinash Bhosale Group</div>
+                        <div class="customer-tag">Real Estate</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">04</div>
+                        <div class="customer-name">ACETECH</div>
+                        <div class="customer-tag">Design / Exhibitions</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">05</div>
+                        <div class="customer-name">IHFF</div>
+                        <div class="customer-tag">Fitness Festival</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">06</div>
+                        <div class="customer-name">EPIX Cinemas</div>
+                        <div class="customer-tag">Entertainment</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">07</div>
+                        <div class="customer-name">AWAL Plastics</div>
+                        <div class="customer-tag">Manufacturing</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">08</div>
+                        <div class="customer-name">BNI Navi Mumbai</div>
+                        <div class="customer-tag">Networking</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">09</div>
+                        <div class="customer-name">PropBuying</div>
+                        <div class="customer-tag">Real Estate CRM</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">10</div>
+                        <div class="customer-name">SV Biotech</div>
+                        <div class="customer-tag">Biotechnology</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">11</div>
+                        <div class="customer-name">BioJobz</div>
+                        <div class="customer-tag">Recruitment</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">12</div>
+                        <div class="customer-name">BLKBRD Shoes</div>
+                        <div class="customer-tag">D2C / Fashion</div>
+                    </div>
+                    <div class="customer-card">
+                        <div class="customer-num">13</div>
+                        <div class="customer-name">Occult Gurukul</div>
+                        <div class="customer-tag">Education</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INDUSTRIES -->
+        <section class="industries" id="industries">
+            <div class="container">
+                <div class="section-eyebrow">Industries We Cater To</div>
+                <h2 class="section-title">A <em>good referral</em> for me looks like this.</h2>
+                <p class="section-lead">If you know someone running a business in any of these verticals, there's a
+                    strong chance BotPe can move the needle for them.</p>
+
+                <div class="industries-grid">
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">E-commerce Retail</div>
+                            <div class="ind-sub">D2C · Marketplaces</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Healthcare</div>
+                            <div class="ind-sub">Hospitals · Doctors · Clinics</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Education</div>
+                            <div class="ind-sub">Schools · Colleges · Tuitions</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Real Estate</div>
+                            <div class="ind-sub">Builders · Brokers</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Financial Services</div>
+                            <div class="ind-sub">CAs · CS · Advisors</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Customer Support</div>
+                            <div class="ind-sub">Traders · Manufacturers</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Travel &amp; Hospitality</div>
+                            <div class="ind-sub">Hotels · Tour Operators</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Logistics &amp; Supply</div>
+                            <div class="ind-sub">Courier · Fulfillment</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Media &amp; Entertainment</div>
+                            <div class="ind-sub">Theaters · Movies</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Manufacturing</div>
+                            <div class="ind-sub">SMEs · Distributors</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Food &amp; Beverage</div>
+                            <div class="ind-sub">QSR · Restaurants · Cafés</div>
+                        </div>
+                    </div>
+                    <div class="industry-pill">
+                        <div class="ind-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div>
+                        <div class="ind-text">
+                            <div class="ind-name">Legal Services</div>
+                            <div class="ind-sub">Firms · IP Lawyers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REFERRAL -->
+        <section>
+            <div class="container">
+                <div class="section-eyebrow">Referral Profile</div>
+                <h2 class="section-title">Send me a <em>great fit</em> — not just any fit.</h2>
+                <p class="section-lead">The clearer the match, the faster the win for everyone in the room.</p>
+
+                <div class="referral-split">
+                    <div class="referral-card good">
+                        <span class="referral-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Good Referral</span>
+                        <h3>A growing business ready to automate.</h3>
+                        <p>Companies who are open to change, ready to scale, and looking to modernize how they talk to
+                            customers.</p>
+                        <ul class="referral-list">
+                            <li>Growing brand drowning in WhatsApp messages</li>
+                            <li>Healthcare practice needing appointment automation</li>
+                            <li>D2C store wanting catalog inside WhatsApp</li>
+                            <li>Real estate team chasing 100s of leads daily</li>
+                            <li>Enterprise exploring AI voice agents</li>
+                        </ul>
+                    </div>
+                    <div class="referral-card bad">
+                        <span class="referral-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>Bad Referral</span>
+                        <h3>Someone closed to innovation.</h3>
+                        <p>If they're not open to change, automation, or rethinking how their business communicates,
+                            we'll both waste each other's time.</p>
+                        <ul class="referral-list" style="opacity:0.85">
+                            <li>"Why fix what isn't broken?"</li>
+                            <li>"We'll always do it manually"</li>
+                            <li>"Technology is too complicated"</li>
+                            <li>"We don't trust AI"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SPHERE -->
+        <section class="sphere" id="sphere">
+            <div class="container">
+                <div class="section-eyebrow">Contact Sphere</div>
+                <h2 class="section-title">The <em>partners</em> I want in my circle.</h2>
+                <p class="section-lead">If you know any of these professionals, please make the introduction — they're
+                    the people whose clients almost always need what BotPe builds.</p>
+
+                <div class="sphere-layout">
+                    <div class="sphere-list">
+                        <div class="sphere-item">
+                            <div class="sphere-num">01</div>
+                            <div class="sphere-name">Web Development Agencies</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">02</div>
+                            <div class="sphere-name">Marketing Agencies</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">03</div>
+                            <div class="sphere-name">Chartered Accountants (CAs)</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">04</div>
+                            <div class="sphere-name">Company Secretaries (CS)</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">05</div>
+                            <div class="sphere-name">Hospital Consultants</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">06</div>
+                            <div class="sphere-name">Startups & SME Founders</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">07</div>
+                            <div class="sphere-name">Business Consultants</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">08</div>
+                            <div class="sphere-name">IP Lawyers</div>
+                        </div>
+                        <div class="sphere-item">
+                            <div class="sphere-num">09</div>
+                            <div class="sphere-name">PR Agencies & Business Coaches</div>
+                        </div>
+                    </div>
+
+                    <div class="sphere-top3">
+                        <h3>Top 3 Power Partners ⭐</h3>
+                        <p class="sphere-top3-sub">If I had to round out my Contact Sphere with just three professions —
+                            these would be them.</p>
+                        <div class="top3-list">
+                            <div class="top3-item">
+                                <div class="top3-rank">1</div>
+                                <div class="top3-name">Software Development Companies</div>
+                            </div>
+                            <div class="top3-item">
+                                <div class="top3-rank">2</div>
+                                <div class="top3-name">Marketing Agencies</div>
+                            </div>
+                            <div class="top3-item">
+                                <div class="top3-rank">3</div>
+                                <div class="top3-name">Hospital & Healthcare Consultants</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONAL -->
+        <section class="personal">
+            <div class="container">
+                <div class="section-eyebrow">Beyond Business</div>
+                <h2 class="section-title">The <em>human</em> behind the chatbot.</h2>
+                <p class="section-lead">Because BNI is about Givers Gain — and giving starts with knowing each other.
+                </p>
+
+                <div class="personal-grid">
+                    <div class="personal-card featured">
+                        <div class="personal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg></div>
+                        <div class="personal-label">Something No One Knows</div>
+                        <h4>I used to weigh 40 KG less just 4 years ago.</h4>
+                        <p>Back then I could chase my car dreams without worrying about catching my breath. Still
+                            chasing the dreams — now with a few more kilos and a lot more discipline.</p>
+                    </div>
+
+                    <div class="personal-card">
+                        <div class="personal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+                        <div class="personal-label">Key to Success</div>
+                        <h4>Innovation. Automation. Customer-first.</h4>
+                        <p>Three principles that have shaped every product and every relationship at BotPe.</p>
+                    </div>
+
+                    <div class="personal-card">
+                        <div class="personal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                        <div class="personal-label">Family</div>
+                        <h4>Roots & partners.</h4>
+                        <p>Father — Retired Government Contractor. Mother — Homemaker. Wife — Developer at CITI Bank.
+                            Kids — Not yet.</p>
+                    </div>
+
+                    <div class="personal-card">
+                        <div class="personal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div>
+                        <div class="personal-label">Hobbies</div>
+                        <h4>What recharges me.</h4>
+                        <p>Gaming · High-End Audio · Chess · Watches. Yes — luxury automobiles are still on the
+                            wish-list.</p>
+                    </div>
+
+                    <div class="personal-card">
+                        <div class="personal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+                        <div class="personal-label">Based In</div>
+                        <h4>Pune, Maharashtra.</h4>
+                        <p>Living in Pune for the last 12 years. Sarace Digital Solutions Pvt. Ltd. — DPIIT-recognized,
+                            Official Meta Business Solution Provider.</p>
+                    </div>
+
+                    <div class="personal-card">
+                        <div class="personal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v6h6"/><path d="M21 6V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h11Z"/><path d="M7 8h2"/><path d="M7 12h8"/><path d="M7 16h8"/></svg></div>
+                        <div class="personal-label">Past Lives</div>
+                        <h4>Before BotPe.</h4>
+                        <p>Digital Marketing. Web Development. 14+ years of building things on the internet for
+                            businesses that needed to grow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESIRE STRIP -->
+        <section class="desire">
+            <div class="container desire-content">
+                <div class="desire-label">My Burning Desire Is To</div>
+                <p class="desire-text">Build a <em>SaaS business that generates millions</em> — and reinvest those
+                    earnings to create lasting impact and personal freedom.</p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <h2>Let's <span class="gr">talk.</span></h2>
+                        <p>If you know a business that could use smarter conversations, faster automation, or AI that
+                            actually works — let's chat. Coffee on me when you're in Pune.</p>
+                    </div>
+                    <div>
+                        <h5>Reach Me</h5>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z" />
+                                </svg> +91 94225 94226</li>
+                            <li><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg> rahul@botpe.com</li>
+                            <li><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="2" y1="12" x2="22" y2="12" />
+                                    <path
+                                        d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                                </svg> www.botpe.com</li>
+                            <li><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg> Pune, Maharashtra, India</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="#about" style="color:rgba(255,255,255,0.7)">→ About Rahul</a></li>
+                            <li><a href="#expertise" style="color:rgba(255,255,255,0.7)">→ Core Expertise</a></li>
+                            <li><a href="#gains" style="color:rgba(255,255,255,0.7)">→ GAINS Worksheet</a></li>
+                            <li><a href="#industries" style="color:rgba(255,255,255,0.7)">→ Industries</a></li>
+                            <li><a href="#sphere" style="color:rgba(255,255,255,0.7)">→ Contact Sphere</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <div>© 2025-2026 Sarace Digital Solutions Pvt. Ltd. · DPIIT: 153469 · BotPe is an <a
+                            href="#">Official Meta Business Solution Provider</a></div>
+                    <div>BNI DANCE CARD · v1.0</div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- FLOATING WHATSAPP -->
+        <a href="https://wa.me/919422594226" class="wa-float" aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413" />
+            </svg>
+        </a>
+
+        <script>
+            // Simple intersection observer for reveal animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(el => {
+                el.classList.add('reveal');
+                observer.observe(el);
+            });
+        </script>
+
+        <!-- MOBILE PWA BOTTOM TAB BAR -->
+        <nav class="tabbar" aria-label="Primary">
+            <a href="#about" data-section="about" aria-label="Home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10.5 12 3l9 7.5"/>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h3.5v-6.5h5V21H18a1 1 0 0 0 1-1V9.5"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="#expertise" data-section="expertise" aria-label="Skills">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3 13.6 8.4 19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z"/>
+                    <path d="M19 16v4"/><path d="M17 18h4"/>
+                    <path d="M5 4v2"/><path d="M4 5h2"/>
+                </svg>
+                <span>Skills</span>
+            </a>
+            <a href="#gains" class="tab-cta" data-section="gains" aria-label="Chat with Rahul on WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.07 4.93A10 10 0 0 0 4.05 18.4L3 22l3.69-1.02A10 10 0 1 0 19.07 4.93Zm-7.06 15.55a8.34 8.34 0 0 1-4.25-1.16l-.3-.18-2.19.61.62-2.13-.2-.32a8.36 8.36 0 1 1 6.32 3.18Zm4.6-6.24c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.8.97-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.15-.25-.02-.39.11-.51.11-.11.25-.3.38-.45.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.17 0-.45.06-.69.32-.23.26-.9.88-.9 2.13s.92 2.47 1.05 2.65c.13.17 1.82 2.78 4.41 3.9.62.27 1.1.43 1.48.55.62.2 1.18.17 1.63.1.5-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.46-.29Z"/>
+                </svg>
+                <span>Chat</span>
+            </a>
+            <a href="#industries" data-section="industries" aria-label="Industries">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
+                    <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
+                    <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
+                    <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>Industries</span>
+            </a>
+            <a href="#sphere" data-section="sphere" aria-label="Contact Sphere">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="6" r="2.5"/>
+                    <circle cx="5" cy="17.5" r="2.5"/>
+                    <circle cx="19" cy="17.5" r="2.5"/>
+                    <path d="M10.4 7.6 6.6 15.5"/>
+                    <path d="M13.6 7.6 17.4 15.5"/>
+                    <path d="M7.5 17.5h9"/>
+                </svg>
+                <span>Sphere</span>
+            </a>
+        </nav>
+
+        <script>
+            // Tabbar active-section highlighting via IntersectionObserver
+            (function () {
+                const tabs = document.querySelectorAll('.tabbar a');
+                if (!tabs.length) return;
+                const map = {};
+                tabs.forEach(t => { const k = t.getAttribute('data-section'); if (k) map[k] = t; });
+                const sections = Object.keys(map).map(id => document.getElementById(id)).filter(Boolean);
+                const setActive = (id) => {
+                    tabs.forEach(t => t.classList.toggle('is-active', t.getAttribute('data-section') === id));
+                };
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(en => {
+                        if (en.isIntersecting) setActive(en.target.id);
+                    });
+                }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+                sections.forEach(s => io.observe(s));
+            })();
+        </script>
+
+    </body>
+
+</html>

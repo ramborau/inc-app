@@ -1,0 +1,11 @@
+{
+  "scheme": "bearer",
+  "inc": {
+    "status": 200,
+    "body": "{\"messaging_channel\":\"whatsapp\",\"message\":{\"queue_id\":\"808ae959-2e05-4b65-99bb-ace28810b0f9\",\"message_status\":\"queued\"}}"
+  },
+  "bni": {
+    "status": 200,
+    "body": "{\"messaging_channel\":\"whatsapp\",\"message\":{\"queue_id\":\"5a1fabfa-5bac-457c-9f39-0d0221195bed\",\"message_status\":\"queued\"}}"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "source_rows": 2717,
+  "overlap_merged": 1819,
+  "new_added_enriched": 163,
+  "new_added_conflict": 427,
+  "new_added_nomatch": 296,
+  "existing_kept": 144,
+  "phone_added": 255,
+  "enrichment_via_local_db": 46,
+  "by_enrichment_status": {
+    "enriched": 1906,
+    "conflict": 470,
+    "nomatch": 341,
+    "existing_only": 144
+  },
+  "final_record_count": 2849,
+  "finished_at": "2026-05-12T15:45:44.977Z"
+}
